@@ -9,7 +9,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   return <LazyMotion features={domAnimation}>{children}</LazyMotion>;
 }
 
-const REVEAL = "[data-rv],[data-stagger],[data-mh],[data-mask]";
+const REVEAL = "[data-rv],[data-stagger],[data-mh]";
 const pad = (n: number, p: number) => String(n).padStart(p, "0");
 
 /**
@@ -24,11 +24,14 @@ export function SiteMotion() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const vh = window.innerHeight;
+    const masks = new WeakMap<Element, HTMLElement[]>();
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
-        if (!e.isIntersecting) continue;
+        // Also reveal anything already scrolled past (fast scrolls / jump-to-bottom can skip the intersecting frame).
+        if (!e.isIntersecting && e.boundingClientRect.top >= 0) continue;
         const el = e.target as HTMLElement;
         el.classList.add("in");
+        masks.get(el)?.forEach((m) => m.classList.add("in")); // clip-path hides the element from the observer, so its parent is observed instead
         io.unobserve(el);
         if (el.dataset.count !== undefined && !reduce) tween(el);
       }
@@ -46,6 +49,10 @@ export function SiteMotion() {
     };
 
     document.querySelectorAll<HTMLElement>(`${REVEAL}`).forEach((el) => { if (!el.classList.contains("in")) io.observe(el); });
+    document.querySelectorAll<HTMLElement>("[data-mask]").forEach((m) => {
+      const host = m.parentElement; if (!host || m.classList.contains("in")) return;
+      masks.set(host, [...(masks.get(host) ?? []), m]); io.observe(host);
+    });
     document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
       const below = el.getBoundingClientRect().top > vh;
       if (below && !reduce) el.textContent = (el.dataset.prefix ?? "") + pad(0, Number(el.dataset.pad ?? 2)) + (el.dataset.suffix ?? "");
