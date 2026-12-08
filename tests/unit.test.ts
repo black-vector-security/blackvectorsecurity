@@ -10,7 +10,7 @@ describe("form validation", () => {
     expect(proposalSchema.safeParse(proposal).success).toBe(true);
     expect(proposalSchema.safeParse({ ...proposal, consent: false }).success).toBe(false);
     expect(proposalSchema.safeParse({ ...proposal, services: [] }).success).toBe(false);
-    expect(proposalSchema.safeParse({ ...proposal, province: "Quebec" }).success).toBe(false);
+    expect(proposalSchema.safeParse({ ...proposal, province: "Atlantis" }).success).toBe(false);
   });
   it("enforces length limits and email format", () => {
     expect(contactSchema.safeParse({ name: "x", email: "nope", inquiryType: "General inquiry", message: "hello there friend", consent: true }).success).toBe(false);
