@@ -6,7 +6,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/animations";
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Legal Support Services",
-  description: "Discreet, individually assessed security solutions for law firms and legal-sector organizations in Ontario and Alberta.",
+  description: "Discreet, individually assessed security solutions for law firms and legal-sector organizations across Canada.",
   alternates: { canonical: "/legal-support" },
 };
 

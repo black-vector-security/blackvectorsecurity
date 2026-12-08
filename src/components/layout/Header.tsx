@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ONTARIO_LICENSE } from "@/lib/provinces";
 
 type Item = { title: string; slug: string };
 type Sub = { href: string; label: string };
-const COVERAGE: Sub[] = [{ href: "/locations#ontario", label: "Ontario" }, { href: "/locations#alberta", label: "Alberta" }, { href: "/locations", label: "All locations" }];
+const COVERAGE: Sub[] = [{ href: "/locations", label: "Coverage across Canada" }];
 const RESOURCES: Sub[] = [{ href: "/technology", label: "Technology & Innovation" }, { href: "/legal-support", label: "Legal Support Services" }, { href: "/careers", label: "Careers" }, { href: "/training", label: "Employee Training" }];
 
-export function Header({ services, industries }: { services: Item[]; industries: Item[] }) {
+export function Header({ industries }: { industries: Item[] }) {
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
@@ -53,21 +54,23 @@ export function Header({ services, industries }: { services: Item[]; industries:
 
   return (
     <header ref={bar} className="fixed inset-x-0 top-0 z-50" onMouseLeave={() => setOpen(null)}>
+      {ONTARIO_LICENSE && <p className="border-b border-white/10 bg-obsidian/90 px-5 py-1 text-center text-[10.5px] tracking-[0.06em] text-silver sm:text-[11px]">Ontario Private Security Agency Licence No. <span className="font-semibold text-white">{ONTARIO_LICENSE}</span></p>}
       <div className={`transition-colors duration-500 ${scrolled || open || drawer ? "border-b border-white/10 bg-ink/95 shadow-2xl backdrop-blur" : "bg-gradient-to-b from-ink/90 via-ink/60 to-transparent"}`}>
         <nav aria-label="Primary" className="mx-auto flex h-[92px] sm:h-[108px] max-w-[1600px] items-center justify-between px-5 sm:px-8 xl:px-12">
           <Link href="/" className="flex items-center gap-3 2xl:gap-5" aria-label="Black Vector Security home">
             <Image src="/brand/black-vector-logo.webp" alt="" width={104} height={104} priority className="h-[62px] w-[62px] sm:h-[68px] sm:w-[68px] 2xl:h-[88px] 2xl:w-[88px]" />
             <span className="hidden h-12 w-px bg-white/25 sm:block" aria-hidden />
             <span className="whitespace-nowrap leading-none">
-              <span className="block font-[var(--font-barlow)] text-[26px] font-bold uppercase tracking-[0.04em] text-silver sm:text-[26px] 2xl:text-[34px]">Black Vector</span>
-              <span className="mt-1 flex items-center gap-2 font-[var(--font-barlow)] text-[11px] font-medium uppercase tracking-[0.5em] text-silver/90 sm:text-[11px] 2xl:text-[13px]"><span className="h-px w-5 bg-silver/60" aria-hidden />Security<span className="h-px w-5 bg-silver/60" aria-hidden /></span>
+              <span className="sr-only">Black Vector Security</span>
+              <span aria-hidden className="block font-[var(--font-barlow)] text-[26px] font-bold uppercase tracking-[0.04em] text-silver sm:text-[26px] 2xl:text-[34px]">Black Vector</span>
+              <span aria-hidden className="mt-1 flex items-center gap-2 font-[var(--font-barlow)] text-[11px] font-medium uppercase tracking-[0.5em] text-silver/90 sm:text-[11px] 2xl:text-[13px]"><span className="h-px w-5 bg-silver/60" aria-hidden />Security<span className="h-px w-5 bg-silver/60" aria-hidden /></span>
             </span>
           </Link>
 
           <div className="hidden items-center gap-4 2xl:gap-8 xl:flex whitespace-nowrap">
             <Link href="/" className={cls(active("/") && path === "/")} aria-current={path === "/" ? "page" : undefined}>Home</Link>
             <Link href="/about" className={cls(active("/about"))} aria-current={active("/about") ? "page" : undefined}>About</Link>
-            {trigger("services", "Services", active("/services"))}
+            <Link href="/services" className={cls(active("/services"))} aria-current={active("/services") ? "page" : undefined}>Services</Link>
             {trigger("industries", "Industries", active("/industries"))}
             <div className="relative">{trigger("coverage", "Coverage", active("/locations"))}{dropdown("coverage", COVERAGE)}</div>
             <div className="relative">{trigger("resources", "Resources", active("/technology") || active("/legal-support") || active("/careers"))}{dropdown("resources", RESOURCES)}</div>
@@ -82,17 +85,17 @@ export function Header({ services, industries }: { services: Item[]; industries:
         </nav>
 
         <AnimatePresence>
-          {(open === "services" || open === "industries") && (
+          {open === "industries" && (
             <m.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }} className="hidden border-t border-white/10 xl:block">
               <div className="mx-auto grid max-w-7xl grid-cols-[260px_1fr] gap-10 px-6 py-8">
                 <div>
-                  <p className="eyebrow">{open === "services" ? "Security Services" : "Industries We Serve"}</p>
-                  <p className="mt-3 text-sm text-silver">{open === "services" ? "Physical, mobile and electronic security quoted individually for your site." : "Security shaped by the risks of your sector."}</p>
-                  <Link href={open === "services" ? "/services" : "/industries"} className="mt-5 inline-block text-sm font-bold text-white underline decoration-crimson underline-offset-4">View all</Link>
+                  <p className="eyebrow">Industries We Serve</p>
+                  <p className="mt-3 text-sm text-silver">Security shaped by the risks of your sector.</p>
+                  <Link href="/industries" className="mt-5 inline-block text-sm font-bold text-white underline decoration-crimson underline-offset-4">View all</Link>
                 </div>
                 <ul className="grid grid-cols-3 gap-x-8 gap-y-1">
-                  {(open === "services" ? services : industries).map((i) => (
-                    <li key={i.slug}><Link href={`/${open}#${i.slug}`} className="block py-2 text-sm text-silver transition-colors hover:text-white">{i.title}</Link></li>
+                  {industries.map((i) => (
+                    <li key={i.slug}><Link href={`/industries#${i.slug}`} className="block py-2 text-sm text-silver transition-colors hover:text-white">{i.title}</Link></li>
                   ))}
                 </ul>
               </div>
@@ -103,10 +106,10 @@ export function Header({ services, industries }: { services: Item[]; industries:
 
       <AnimatePresence>
         {drawer && (
-          <m.div id="mobile-drawer" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="fixed inset-x-0 bottom-0 top-[92px] overflow-y-auto bg-obsidian px-6 py-6 xl:hidden">
+          <m.div id="mobile-drawer" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className={`fixed inset-x-0 bottom-0 ${ONTARIO_LICENSE ? "top-[118px]" : "top-[92px]"} overflow-y-auto bg-obsidian px-6 py-6 xl:hidden`}>
             <ul className="space-y-1">
-              {[{ href: "/", label: "Home" }, { href: "/about", label: "About" }].map((n) => <li key={n.href}><Link href={n.href} className="block border-b border-white/10 py-3.5 text-lg font-semibold text-white">{n.label}</Link></li>)}
-              {([["services", "Services", services.map((s) => ({ href: `/services#${s.slug}`, label: s.title }))], ["industries", "Industries", industries.map((s) => ({ href: `/industries#${s.slug}`, label: s.title }))], ["coverage", "Coverage", COVERAGE], ["resources", "Resources", RESOURCES]] as [string, string, Sub[]][]).map(([k, label, subs]) => (
+              {[{ href: "/", label: "Home" }, { href: "/about", label: "About" }, { href: "/services", label: "Services" }].map((n) => <li key={n.href}><Link href={n.href} className="block border-b border-white/10 py-3.5 text-lg font-semibold text-white">{n.label}</Link></li>)}
+              {([["industries", "Industries", industries.map((s) => ({ href: `/industries#${s.slug}`, label: s.title }))], ["coverage", "Coverage", COVERAGE], ["resources", "Resources", RESOURCES]] as [string, string, Sub[]][]).map(([k, label, subs]) => (
                 <li key={k} className="border-b border-white/10">
                   <button type="button" className="flex w-full items-center justify-between py-3.5 text-lg font-semibold text-white" aria-expanded={acc === k} onClick={() => setAcc(acc === k ? null : k)}>{label}<ChevronDown className={acc === k ? "rotate-180" : ""} /></button>
                   {acc === k && <ul className="pb-3 pl-3">{subs.map((i) => <li key={i.href}><Link href={i.href} className="block py-2 text-sm text-silver">{i.label}</Link></li>)}</ul>}

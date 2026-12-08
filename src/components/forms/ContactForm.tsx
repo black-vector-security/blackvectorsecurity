@@ -1,4 +1,5 @@
 "use client";
+import { PROVINCES } from "@/lib/provinces";
 import { toast } from "sonner";
 import { contactSchema, careerSchema } from "@/lib/validation";
 import { ConsentBox, Field, Honeypot, SubmitButton, Success, inputProps, postJson, useForm } from "./shared";
@@ -26,7 +27,7 @@ export function ContactForm() {
         <Field label="Company" name="company" error={e.company}><input {...inputProps("company", e.company)} className="field" autoComplete="organization" maxLength={160} value={f.v.company} onChange={(x) => f.set("company", x.target.value)} /></Field>
         <Field label="Email" name="email" required error={e.email}><input {...inputProps("email", e.email)} type="email" className="field" autoComplete="email" value={f.v.email} onChange={(x) => f.set("email", x.target.value)} /></Field>
         <Field label="Phone" name="phone" error={e.phone}><input {...inputProps("phone", e.phone)} type="tel" className="field" autoComplete="tel" value={f.v.phone} onChange={(x) => f.set("phone", x.target.value)} /></Field>
-        <Field label="Province" name="province" error={e.province}><select {...inputProps("province", e.province)} className="field" value={f.v.province} onChange={(x) => f.set("province", x.target.value)}><option value="">Select</option><option>Ontario</option><option>Alberta</option></select></Field>
+        <Field label="Province" name="province" error={e.province}><select {...inputProps("province", e.province)} className="field" value={f.v.province} onChange={(x) => f.set("province", x.target.value)}><option value="">Select</option>{PROVINCES.map((p) => <option key={p}>{p}</option>)}</select></Field>
         <Field label="Inquiry type" name="inquiryType" required error={e.inquiryType}><select {...inputProps("inquiryType", e.inquiryType)} className="field" value={f.v.inquiryType} onChange={(x) => f.set("inquiryType", x.target.value)}><option value="">Select</option>{INQUIRY.map((i) => <option key={i}>{i}</option>)}</select></Field>
       </div>
       <Field label="Message" name="message" required error={e.message}><textarea {...inputProps("message", e.message)} rows={5} maxLength={3000} className="field" value={f.v.message} onChange={(x) => f.set("message", x.target.value)} /></Field>
@@ -58,7 +59,7 @@ export function CareerForm() {
         <Field label="Full name" name="name" required error={e.name}><input {...inputProps("name", e.name)} className="field" autoComplete="name" value={f.v.name} onChange={(x) => f.set("name", x.target.value)} /></Field>
         <Field label="Email" name="email" required error={e.email}><input {...inputProps("email", e.email)} type="email" className="field" autoComplete="email" value={f.v.email} onChange={(x) => f.set("email", x.target.value)} /></Field>
         <Field label="Phone" name="phone" error={e.phone}><input {...inputProps("phone", e.phone)} type="tel" className="field" autoComplete="tel" value={f.v.phone} onChange={(x) => f.set("phone", x.target.value)} /></Field>
-        <Field label="Province" name="province" required error={e.province}><select {...inputProps("province", e.province)} className="field" value={f.v.province} onChange={(x) => f.set("province", x.target.value)}><option value="">Select</option><option>Ontario</option><option>Alberta</option></select></Field>
+        <Field label="Province" name="province" required error={e.province}><select {...inputProps("province", e.province)} className="field" value={f.v.province} onChange={(x) => f.set("province", x.target.value)}><option value="">Select</option>{PROVINCES.map((p) => <option key={p}>{p}</option>)}</select></Field>
         <Field label="Area of interest" name="interest" required error={e.interest}><select {...inputProps("interest", e.interest)} className="field" value={f.v.interest} onChange={(x) => f.set("interest", x.target.value)}><option value="">Select</option>{["Uniformed security", "Mobile patrol", "Monitoring / dispatch", "Supervision", "Administration", "Other"].map((i) => <option key={i}>{i}</option>)}</select></Field>
         <Field label="Licence status" name="licenseStatus" required error={e.licenseStatus}><select {...inputProps("licenseStatus", e.licenseStatus)} className="field" value={f.v.licenseStatus} onChange={(x) => f.set("licenseStatus", x.target.value)}><option value="">Select</option>{["Currently licensed", "Application in progress", "Not yet licensed"].map((i) => <option key={i}>{i}</option>)}</select></Field>
       </div>

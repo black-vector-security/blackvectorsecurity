@@ -4,8 +4,8 @@ export const SITE = {
   name: "Black Vector Security Group Inc.", brand: "BLACK VECTOR SECURITY", url: "https://www.blackvectorsecurity.com",
   email: "info@blackvectorsecurity.com", email2: "r.p.sandhu@blackvectorsecurity.com", phone: "+1 (825) 777-0057", phoneHref: "tel:+18257770057",
   instagram: "https://www.instagram.com/black_vector_security/", reference: "30000454", motto: "PRECISION • PROTECTION • POWER",
-  headline: "Protection Without Compromise.", sub: "Integrated security, risk management and protective solutions for businesses, institutions and communities.",
-  hours: "24-hour operations", regions: "Ontario & Alberta, Canada",
+  headline: "Precision. Protection. Power.", sub: "Integrated security, risk management and protective solutions for businesses, institutions and communities.",
+  hours: "24-hour operations", regions: "Canada",
 };
 
 export const CATEGORIES = [
@@ -68,8 +68,7 @@ export const INDUSTRIES = IND.map(([title, shortDescription, segment], i) => ({
 }));
 
 export const FAQS = [
-  ["Which provinces do you serve?", "Black Vector Security Group Inc. is licensed to operate in Ontario and Alberta."],
-  ["Are you insured?", "The company maintains $10 million in commercial general and excess liability insurance coverage."],
+  ["Where do you operate?", "Black Vector Security Group Inc. serves clients across Canada. Contact us to discuss coverage for your province and site."],
   ["How does the proposal process work?", "Submit a Request a Proposal form. We review your requirements and prepare a quote based on your site, risk, staffing, frequency and contract scope."],
   ["Do you publish pricing?", "No. Every client is quoted individually based on operational requirements."],
   ["Do you offer mobile patrol?", "Yes. Patrols can be scheduled or randomized, with perimeter inspections and property checks."],
@@ -79,7 +78,7 @@ export const FAQS = [
 ].map(([question, answer], i) => ({ category: "General", question, answer, order: i, published: true }));
 
 export const HERO = [
-  { headline: "Protection Without Compromise.", description: "Professional security officers for modern corporate properties.", ctaText: "Request a Proposal", alt: "Illustrative placeholder: security officer at a corporate building", order: 0 },
+  { headline: "Precision. Protection. Power.", description: "Professional security officers for modern corporate properties.", ctaText: "Request a Proposal", alt: "Illustrative placeholder: security officer at a corporate building", order: 0 },
   { headline: "Intelligence. Visibility. Control.", description: "Monitoring and dispatch coordination built on documented procedures.", ctaText: "Explore Technology", alt: "Illustrative placeholder: monitoring centre", order: 1 },
   { headline: "Mobile Response, Supervised.", description: "Patrol and alarm response for commercial facilities.", ctaText: "Explore Mobile Security", alt: "Illustrative placeholder: patrol vehicle at dusk", order: 2 },
 ];

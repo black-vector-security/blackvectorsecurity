@@ -8,7 +8,7 @@ import { getLocations } from "@/lib/content";
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Locations",
-  description: "Black Vector Security Group Inc. is licensed to operate in Ontario and Alberta, Canada.",
+  description: "Black Vector Security Group Inc. is serving clients across Canada.",
   alternates: { canonical: "/locations" },
 };
 
@@ -16,7 +16,7 @@ export default async function Locations() {
   const locs = await getLocations();
   return (
     <>
-      <PageHero eyebrow="Locations" title="Ontario and Alberta." text="Licensed to operate in two provinces. Contact us to discuss coverage for your site." />
+      <PageHero eyebrow="Locations" title="Across Canada." text="Contact us to discuss coverage for your province and site." />
       <Section tone="dark">
         <SectionHead eyebrow="Coverage" title="Where we operate." text="Coverage and response arrangements are confirmed individually during the proposal process." />
         <Stagger className="mt-12 grid gap-6 md:grid-cols-2">

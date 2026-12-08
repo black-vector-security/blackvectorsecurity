@@ -1,4 +1,5 @@
 import { z, type ZodType } from "zod";
+import { PROVINCES } from "@/lib/provinces";
 import { slugify } from "@/lib/validation";
 
 /** Declarative description of every admin-editable collection. Drives validation, the API and the UI. */
@@ -19,7 +20,7 @@ const SIMPLE_STATUS = ["New", "Contacted", "Closed", "Archived"];
 
 export const RESOURCES: Resource[] = [
   { key: "proposals", label: "Proposal Requests", group: "Leads", model: "ProposalRequest", exportable: true, sensitive: true, noCreate: true, revalidate: [], search: ["fullName", "organization", "email", "city"],
-    filters: [{ name: "status", options: PROP_STATUS }, { name: "province", options: ["Ontario", "Alberta"] }],
+    filters: [{ name: "status", options: PROP_STATUS }, { name: "province", options: [...PROVINCES] }],
     fields: [{ name: "fullName", label: "Name", type: "text", readOnly: true, table: true }, { name: "organization", label: "Organization", type: "text", readOnly: true, table: true }, { name: "email", label: "Email", type: "text", readOnly: true }, { name: "phone", label: "Phone", type: "text", readOnly: true }, { name: "province", label: "Province", type: "text", readOnly: true, table: true }, { name: "city", label: "City", type: "text", readOnly: true }, { name: "industry", label: "Industry", type: "text", readOnly: true }, { name: "services", label: "Services", type: "lines", readOnly: true }, { name: "coverage", label: "Coverage", type: "text", readOnly: true }, { name: "requirements", label: "Requirements", type: "textarea", readOnly: true }, { name: "status", label: "Status", type: "select", options: PROP_STATUS, table: true }, { name: "notes", label: "Internal notes", type: "textarea", max: 4000 }] },
   { key: "contacts", label: "Contact Inquiries", group: "Leads", model: "ContactInquiry", exportable: true, sensitive: true, noCreate: true, revalidate: [], search: ["name", "company", "email"], filters: [{ name: "status", options: SIMPLE_STATUS }],
     fields: [{ name: "name", label: "Name", type: "text", readOnly: true, table: true }, { name: "company", label: "Company", type: "text", readOnly: true, table: true }, { name: "email", label: "Email", type: "text", readOnly: true, table: true }, { name: "phone", label: "Phone", type: "text", readOnly: true }, { name: "inquiryType", label: "Type", type: "text", readOnly: true }, { name: "message", label: "Message", type: "textarea", readOnly: true }, { name: "status", label: "Status", type: "select", options: SIMPLE_STATUS, table: true }, { name: "notes", label: "Internal notes", type: "textarea", max: 4000 }] },
@@ -42,7 +43,7 @@ export const RESOURCES: Resource[] = [
   { key: "locations", label: "Locations", group: "Content", model: "Location", slugFrom: "province", imageFolder: "locations", revalidate: ["/", "/locations"], search: ["province"], sort: { order: 1 },
     fields: [{ name: "province", label: "Province", type: "text", max: 60, required: true, table: true }, { name: "description", label: "Description", type: "textarea", max: 1500 }, ...img, ...pub] },
   { key: "jobs", label: "Job Vacancies", group: "Content", model: "Job", revalidate: ["/careers"], search: ["title"], sort: { order: 1 },
-    fields: [{ name: "title", label: "Title", type: "text", max: 140, required: true, table: true }, { name: "province", label: "Province", type: "select", options: ["Ontario", "Alberta"], table: true }, { name: "type", label: "Employment type", type: "text", max: 60 }, { name: "description", label: "Description", type: "textarea", max: 5000 }, ...pub] },
+    fields: [{ name: "title", label: "Title", type: "text", max: 140, required: true, table: true }, { name: "province", label: "Province", type: "select", options: [...PROVINCES], table: true }, { name: "type", label: "Employment type", type: "text", max: 60 }, { name: "description", label: "Description", type: "textarea", max: 5000 }, ...pub] },
   { key: "seo", label: "SEO Settings", group: "Site", model: "SEOSettings", revalidate: PUBLIC, search: ["page"],
     fields: [{ name: "page", label: "Page path (e.g. /about)", type: "text", max: 80, required: true, table: true }, { name: "title", label: "Title", type: "text", max: 70, table: true }, { name: "description", label: "Description", type: "textarea", max: 170 }, { name: "ogImage", label: "OG image URL (1200x630)", type: "text", max: 600 }, { name: "noindex", label: "Hide from search engines", type: "bool" }] },
   { key: "courses", label: "LMS Courses", group: "Training", model: "Course", revalidate: [], search: ["title", "category"], filters: [{ name: "status", options: ["draft", "published", "archived"] }],

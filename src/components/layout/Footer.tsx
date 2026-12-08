@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { SITE } from "@/lib/seed-data";
 import { BackToTop } from "./BackToTop";
+import { ONTARIO_LICENSE } from "@/lib/provinces";
 
 const COLS = [
   { h: "Company", l: [["/about", "About Us"], ["/services", "Services"], ["/industries", "Industries"], ["/technology", "Technology"], ["/legal-support", "Legal Support"]] },
@@ -28,7 +29,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5">
             <li><a href={SITE.phoneHref} className="hover:text-white">{SITE.phone}</a></li>
             <li><a href={`mailto:${SITE.email}`} className="break-all hover:text-white">{SITE.email}</a></li>
-            <li>{SITE.regions}</li><li>{SITE.hours}</li>
+            <li>{SITE.regions}</li>{ONTARIO_LICENSE && <li>Ontario Private Security Agency Licence No. {ONTARIO_LICENSE}</li>}<li>{SITE.hours}</li>
             <li><a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-white">Instagram</a></li>
             <li><a href="/contact#privacy" className="hover:text-white">Privacy information</a></li>
           </ul>

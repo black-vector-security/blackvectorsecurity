@@ -7,7 +7,7 @@ import { getCatalogue, getFaqs } from "@/lib/content";
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Security Services",
-  description: "Uniformed security, mobile patrol, alarm response, remote monitoring and integrated security solutions in Ontario and Alberta. Quoted individually.",
+  description: "Uniformed security, mobile patrol, alarm response, remote monitoring and integrated security solutions across Canada. Quoted individually.",
   alternates: { canonical: "/services" },
 };
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, ShieldCheck, ClipboardList, Eye, Radio, FileText, Users } from "lucide-react";
+import { ArrowRight, MapPin, ShieldCheck, ClipboardList, Eye, Radio, FileText, Users } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
 import { Showcase } from "@/components/home/Showcase";
 import { Accordion } from "@/components/home/Accordion";
@@ -13,8 +13,8 @@ import { getCatalogue, getFaqs, getGallery, getHero, getTestimonials } from "@/l
 
 export const revalidate = 300;
 export const metadata: Metadata = {
-  title: { absolute: "Black Vector Security | Protection Without Compromise" },
-  description: "Integrated security, risk management and protective solutions for businesses, institutions and communities in Ontario and Alberta.",
+  title: { absolute: "Black Vector Security | Precision, Protection and Power" },
+  description: "Integrated security, risk management and protective solutions for businesses, institutions and communities across Canada.",
   alternates: { canonical: "/" },
 };
 
@@ -40,24 +40,24 @@ export default async function Home() {
       {/* Trust strip */}
       <section id="trust" className="border-y border-white/10 bg-ink">
         <Stagger className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-6 lg:grid-cols-4">
-          {[[<>$<AnimatedCounter to={10} pad={0} suffix="M" /></>, "Commercial general & excess liability insurance"], [<AnimatedCounter key="p" to={2} />, "Licensed provinces: Ontario & Alberta"], [<>24/<AnimatedCounter key="h" to={7} pad={0} /></>, "Operations"], [<ShieldCheck key="s" size={44} className="inline text-crimson" />, "Licensed, appropriately trained personnel"]].map(([n, l], k) => (
+          {[[<>24/<AnimatedCounter key="h" to={7} pad={0} /></>, "Operations"], [<MapPin key="m" size={44} className="inline text-crimson" />, "Canada-wide coverage"], [<ShieldCheck key="s" size={44} className="inline text-crimson" />, "Licensed, appropriately trained personnel"], [<Eye key="e" size={44} className="inline text-crimson" />, "Supervised, accountable operations"]].map(([n, l], k) => (
             <StaggerItem key={k} className="py-10 text-center"><p className="font-[var(--font-display)] text-5xl font-extrabold text-white">{n}</p><p className="mx-auto mt-3 max-w-[14rem] text-sm text-silver">{l}</p></StaggerItem>
           ))}
         </Stagger>
       </section>
 
       {/* About split */}
-      <Section tone="light">
+      <Section tone="navy">
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <MaskReveal className="relative"><Parallax amount={30}><Visual label="Professional personnel" tone={1} className="aspect-[14/11] w-full" /></Parallax></MaskReveal>
           <div>
-            <SectionHead light eyebrow="About Black Vector" title="Security Built on Discipline. Driven by Precision." text="A federally incorporated Canadian security company delivering professional, intelligence-driven and client-focused solutions across commercial, retail, industrial, residential, institutional and government sectors." />
+            <SectionHead eyebrow="About Black Vector" title="Security Built on Discipline. Driven by Precision." text="A federally incorporated Canadian security company delivering professional, intelligence-driven and client-focused solutions across commercial, retail, industrial, residential, institutional and government sectors." />
             <Stagger className="mt-8 grid gap-4 sm:grid-cols-3">
               {[["Precision", "Disciplined operations"], ["Protection", "People, assets, environments"], ["Power", "Capability and reliability"]].map(([t, d]) => (
-                <StaggerItem key={t} className="border-t-2 border-crimson pt-3"><p className="font-[var(--font-display)] text-xl font-extrabold">{t}</p><p className="text-sm text-slate">{d}</p></StaggerItem>
+                <StaggerItem key={t} className="border-t-2 border-crimson pt-3"><p className="font-[var(--font-display)] text-xl font-extrabold">{t}</p><p className="text-sm text-silver">{d}</p></StaggerItem>
               ))}
             </Stagger>
-            <Link href="/about" className="btn btn-dark mt-9">Discover Black Vector <ArrowRight size={18} /></Link>
+            <Link href="/about" className="btn btn-primary mt-9">Discover Black Vector <ArrowRight size={18} /></Link>
           </div>
         </div>
       </Section>
@@ -113,14 +113,10 @@ export default async function Home() {
 
       {/* Coverage */}
       <Section tone="light">
-        <SectionHead light eyebrow="Coverage" title="Licensed to operate in Ontario and Alberta." />
-        <Stagger className="mt-12 grid gap-6 md:grid-cols-2">
-          {["Ontario", "Alberta"].map((p) => (
-            <StaggerItem key={p} className="group relative overflow-hidden bg-obsidian p-10 text-white">
-              <div className="bg-grid absolute inset-0" /><div className="relative"><p className="eyebrow">Province</p><h3 className="mt-2 font-[var(--font-display)] text-4xl font-extrabold">{p}</h3><p className="mt-3 text-silver">Contact us to discuss coverage for your site.</p><Link href="/locations" className="mt-6 inline-flex items-center gap-2 font-bold">View location <ArrowRight size={16} className="transition-transform group-hover:translate-x-2" /></Link></div>
-            </StaggerItem>
-          ))}
-        </Stagger>
+        <SectionHead light eyebrow="Coverage" title="Security coverage across Canada." />
+        <Reveal className="mt-12"><div className="group relative overflow-hidden bg-obsidian p-10 text-white">
+          <div className="bg-grid absolute inset-0" /><div className="relative"><p className="eyebrow">Service area</p><h3 className="mt-2 font-[var(--font-display)] text-4xl font-extrabold">Canada</h3><p className="mt-3 max-w-xl text-silver">Black Vector Security serves clients across Canada. Contact us to discuss coverage for your province and site.</p><Link href="/locations" className="mt-6 inline-flex items-center gap-2 font-bold">View location <ArrowRight size={16} className="transition-transform group-hover:translate-x-2" /></Link></div>
+        </div></Reveal>
       </Section>
 
       {gallery.length > 0 && <Section tone="dark" id="gallery"><SectionHead eyebrow="Gallery" title="Our work, in focus." /><div className="mt-12"><Gallery images={gallery} /></div></Section>}

@@ -10,7 +10,7 @@ import { SITE } from "@/lib/seed-data";
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Contact Black Vector Security Group Inc. in Ontario and Alberta. Call +1 (825) 777-0057 or send us a message.",
+  description: "Contact Black Vector Security Group Inc. across Canada. Call +1 (825) 777-0057 or send us a message.",
   alternates: { canonical: "/contact" },
 };
 

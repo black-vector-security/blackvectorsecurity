@@ -5,7 +5,8 @@ const req = (max: number, min = 1) => z.string().trim().min(min, "Required").max
 const consent = z.literal(true, { error: "Consent is required." });
 const trap = z.string().max(200).optional(); // honeypot: any value is dropped silently by the handler
 
-export const PROVINCES = ["Ontario", "Alberta"] as const;
+import { PROVINCES } from "@/lib/provinces";
+export { PROVINCES };
 
 export const contactSchema = z.object({
   name: req(120), company: t(160).optional(), email: z.email().max(200), phone: t(40).optional(),

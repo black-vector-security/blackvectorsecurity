@@ -6,7 +6,7 @@ const FEATURES = [
   [ShieldCheck, "Professional", "Security Services"],
   [Layers, "Enterprise", "Risk Management"],
   [Building2, "Corporate &", "Commercial Protection"],
-  [MapPin, "Ontario &", "Alberta Coverage"],
+  [MapPin, "Canada-wide", "Coverage"],
 ] as const;
 
 /** Static hero. Background defaults to the supplied artwork; a CMS hero slide with images overrides it. */
@@ -29,13 +29,13 @@ export function Hero({ desktopUrl, mobileUrl, alt }: { desktopUrl?: string; mobi
         </p>
 
         <h1 className="hero-title mt-8 max-w-4xl">
-          <span className="metal-text block">Protection Without</span>
-          <span className="block text-crimson">Compromise.</span>
+          <span className="metal-text block">Precision. Protection.</span>
+          <span className="block text-crimson">Power.</span>
         </h1>
         <span className="mt-7 block h-[3px] w-20 bg-crimson" aria-hidden />
 
         <p className="mt-8 max-w-[38rem] text-lg leading-[1.6] text-platinum sm:text-[22px]">
-          Integrated security, risk management, and protective solutions for businesses, organizations, and critical assets across <b className="font-medium text-crimson">Ontario</b> and <b className="font-medium text-crimson">Alberta</b>.
+          Integrated security, risk management, and protective solutions for businesses, organizations, and critical assets across <b className="font-medium text-crimson">Canada</b>.
         </p>
 
         <div className="mt-10 flex flex-wrap gap-5">

@@ -8,7 +8,7 @@ import { getJobs } from "@/lib/content";
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Careers",
-  description: "Join Black Vector Security in Ontario and Alberta. Professional standards, training and a disciplined team culture.",
+  description: "Join Black Vector Security across Canada. Professional standards, training and a disciplined team culture.",
   alternates: { canonical: "/careers" },
 };
 

@@ -1,4 +1,5 @@
 "use client";
+import { PROVINCES } from "@/lib/provinces";
 import { useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, m } from "motion/react";
@@ -72,7 +73,7 @@ export function ProposalWizard({ serviceOptions, industryOptions }: { serviceOpt
           {step === 1 && (
             <>
               <div className="grid gap-5 sm:grid-cols-2">
-                {sel("industry", "Industry", industryOptions, true)}{sel("province", "Province", ["Ontario", "Alberta"], true)}{text("city", "City", { req: true })}{text("propertyType", "Property type", { hint: "e.g. office tower, warehouse, condominium" })}{text("sites", "Number of sites")}{text("staffing", "Staffing needed, if known")}
+                {sel("industry", "Industry", industryOptions, true)}{sel("province", "Province", [...PROVINCES], true)}{text("city", "City", { req: true })}{text("propertyType", "Property type", { hint: "e.g. office tower, warehouse, condominium" })}{text("sites", "Number of sites")}{text("staffing", "Staffing needed, if known")}
               </div>
               <fieldset><legend className="mb-2 text-sm font-semibold">Services of interest <span className="text-crimson">*</span></legend>
                 <div className="grid max-h-72 gap-2 overflow-y-auto border border-gunmetal/20 p-3 sm:grid-cols-2">
