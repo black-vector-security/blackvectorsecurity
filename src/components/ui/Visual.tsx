@@ -5,11 +5,11 @@ import Image from "next/image";
  * Replace per-item in /admin (CMS images always take priority).
  */
 const STOCK = [
-  { src: "/images/site/skyline-v3.webp", alt: "Modern corporate building entrance at dusk" },
-  { src: "/images/site/officer-vest-v3.webp", alt: "Security officer on patrol outside a corporate building" },
-  { src: "/images/site/building-v3.webp", alt: "Modern corporate building at dusk" },
-  { src: "/images/site/patrol-vest-v3.webp", alt: "Security officer patrolling a corporate plaza with a vehicle nearby" },
-  { src: "/images/site/plaza-v3.webp", alt: "Illuminated corporate plaza at night" },
+  { src: "/images/site/skyline.webp", alt: "Canadian and Alberta flags above a city skyline at dusk" },
+  { src: "/images/site/officer.webp", alt: "Security officer on patrol outside a corporate building" },
+  { src: "/images/site/building.webp", alt: "Modern corporate building at dusk" },
+  { src: "/images/site/patrol.webp", alt: "Security officer patrolling a corporate plaza with a vehicle nearby" },
+  { src: "/images/site/plaza.webp", alt: "Illuminated corporate plaza at night" },
 ];
 
 export function Visual({ src, alt, label, className = "", sizes = "(min-width:1024px) 50vw, 100vw", priority = false, tone = 0 }: {

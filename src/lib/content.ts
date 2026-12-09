@@ -7,7 +7,7 @@ export type ServiceT = (typeof SERVICES)[number] & { _id?: string; imageUrl?: st
 export type IndustryT = (typeof INDUSTRIES)[number] & { _id?: string; imageUrl?: string; imageAlt?: string };
 
 /** Legacy disk uploads (/uploads/...) no longer exist on serverless hosts; show a placeholder instead of a broken image. */
-const LEGACY_PLACEHOLDER = "/images/site/building-v3.webp";
+const LEGACY_PLACEHOLDER = "/images/site/building.webp";
 const clean = <T,>(x: T): T => JSON.parse(JSON.stringify(x), (_k, v) => (typeof v === "string" && v.startsWith("/uploads/") ? LEGACY_PLACEHOLDER : v));
 const sort = { order: 1 as const };
 
