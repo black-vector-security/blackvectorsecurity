@@ -11,6 +11,7 @@ export type Item = {
 
 /** Dedicated photography per item (CMS images still take priority). */
 const SERVICE_IMAGES: Record<string, { src: string; alt: string; position?: string }> = {
+  "mobile-patrol": { src: "/images/site/mobile-patrol.webp", alt: "Black Vector Security patrol vehicle with amber lights at dusk" },
   "k-9-security": { src: "/images/site/k9.webp", alt: "Security K-9 wearing a Black Vector harness, watching over a city skyline", position: "center 60%" },
 };
 
