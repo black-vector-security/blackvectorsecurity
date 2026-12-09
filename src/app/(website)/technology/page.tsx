@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { CtaBand, PageHero, Section, SectionHead } from "@/components/ui/blocks";
-import { Reveal, Stagger, StaggerItem } from "@/components/animations";
+import { Stagger, StaggerItem } from "@/components/animations";
 import { Visual } from "@/components/ui/Visual";
 
 export const revalidate = 300;
@@ -28,9 +28,6 @@ export default function Technology() {
           <div><SectionHead light eyebrow="Capabilities" title="Systems that work together." />
             <Stagger className="mt-8 grid gap-6 sm:grid-cols-2">{BLOCKS.map(([t, d]) => <StaggerItem key={t} className="border-t-2 border-crimson pt-3"><h3 className="font-bold">{t}</h3><p className="mt-1 text-sm text-slate">{d}</p></StaggerItem>)}</Stagger></div>
         </div>
-      </Section>
-      <Section tone="navy">
-        <Reveal><p className="eyebrow">Future roadmap</p><h2 className="h-section mt-3">VectorOps</h2><p className="body-lg mt-4 max-w-2xl text-silver">VectorOps is a planned future platform for operations visibility and client reporting. <b className="text-white">It is not currently active</b>, and no live operational data is shown on this website.</p></Reveal>
       </Section>
       <CtaBand />
     </>

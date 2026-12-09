@@ -49,7 +49,7 @@ export default async function Home() {
       {/* About split */}
       <Section tone="navy">
         <div className="grid items-center gap-14 lg:grid-cols-2">
-          <MaskReveal className="relative"><Parallax amount={30}><Visual label="Professional personnel" tone={1} className="aspect-[14/11] w-full" /></Parallax></MaskReveal>
+          <MaskReveal className="relative"><Parallax amount={30}><Visual src="/images/site/team.webp" alt="Black Vector Security officers on patrol in uniform vests marked Security" className="aspect-[14/11] w-full" /></Parallax></MaskReveal>
           <div>
             <SectionHead eyebrow="About Black Vector" title="Security Built on Discipline. Driven by Precision." text="A federally incorporated Canadian security company delivering professional, intelligence-driven and client-focused solutions across commercial, retail, industrial, residential, institutional and government sectors." />
             <Stagger className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -104,7 +104,6 @@ export default async function Home() {
           <div>
             <SectionHead eyebrow="Technology" title="Intelligence. Visibility. Control." text="Surveillance, dispatch, reporting, alarm response and integrated systems working together." />
             <ul className="mt-8 space-y-3 text-silver">{["Remote surveillance monitoring", "Dispatch and response coordination", "Incident reporting and documentation", "Alarm response and escalation"].map((x) => <li key={x} className="flex gap-3"><span className="mt-2.5 h-px w-6 bg-crimson" />{x}</li>)}</ul>
-            <p className="mt-6 border-l-2 border-crimson pl-4 text-sm text-silver"><b className="text-white">VectorOps</b> is a planned future platform. It is not currently active.</p>
             <Link href="/technology" className="btn btn-ghost mt-8">Technology &amp; Innovation <ArrowRight size={18} /></Link>
           </div>
           <MaskReveal dir="right"><Visual label="Monitoring and technology" tone={0} className="aspect-[4/3] w-full" /></MaskReveal>
