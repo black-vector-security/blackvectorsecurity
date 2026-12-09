@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE } from "@/lib/seed-data";
 import { Explorer, type Item } from "@/components/services/Explorer";
 import { Accordion } from "@/components/home/Accordion";
 import { CtaBand, JsonLd, PageHero, Section, SectionHead } from "@/components/ui/blocks";
@@ -31,6 +32,7 @@ export default async function Services() {
       </Section>
       <Section tone="light" id="faq"><div className="grid gap-12 lg:grid-cols-[1fr_1.5fr]"><SectionHead light eyebrow="FAQ" title="Service questions." /><Accordion tone="light" items={faqs.map((f) => ({ title: f.question, body: f.answer }))} /></div></Section>
       <CtaBand />
+      <p className="bg-ink px-6 py-5 text-center text-[11px] tracking-wide text-silver/70">Ontario PSISA Agency Licence No. {SITE.licence}.</p>
     </>
   );
 }

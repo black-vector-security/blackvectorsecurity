@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { ONTARIO_LICENSE } from "@/lib/provinces";
 
 type Item = { title: string; slug: string };
 type Sub = { href: string; label: string };
@@ -54,7 +53,6 @@ export function Header({ industries }: { industries: Item[] }) {
 
   return (
     <header ref={bar} className="fixed inset-x-0 top-0 z-50" onMouseLeave={() => setOpen(null)}>
-      {ONTARIO_LICENSE && <p className="border-b border-white/10 bg-obsidian/90 px-5 py-1 text-center text-[10.5px] tracking-[0.06em] text-silver sm:text-[11px]">Ontario Private Security Agency Licence No. <span className="font-semibold text-white">{ONTARIO_LICENSE}</span></p>}
       <div className={`transition-colors duration-500 ${scrolled || open || drawer ? "border-b border-white/10 bg-ink/95 shadow-2xl backdrop-blur" : "bg-gradient-to-b from-ink/90 via-ink/60 to-transparent"}`}>
         <nav aria-label="Primary" className="mx-auto flex h-[92px] sm:h-[108px] max-w-[1600px] items-center justify-between px-5 sm:px-8 xl:px-12">
           <Link href="/" className="flex items-center gap-3 2xl:gap-5" aria-label="Black Vector Security home">
@@ -106,7 +104,7 @@ export function Header({ industries }: { industries: Item[] }) {
 
       <AnimatePresence>
         {drawer && (
-          <m.div id="mobile-drawer" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className={`fixed inset-x-0 bottom-0 ${ONTARIO_LICENSE ? "top-[118px]" : "top-[92px]"} overflow-y-auto bg-obsidian px-6 py-6 xl:hidden`}>
+          <m.div id="mobile-drawer" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="fixed inset-x-0 bottom-0 top-[92px] overflow-y-auto bg-obsidian px-6 py-6 xl:hidden">
             <ul className="space-y-1">
               {[{ href: "/", label: "Home" }, { href: "/about", label: "About" }, { href: "/services", label: "Services" }].map((n) => <li key={n.href}><Link href={n.href} className="block border-b border-white/10 py-3.5 text-lg font-semibold text-white">{n.label}</Link></li>)}
               {([["industries", "Industries", industries.map((s) => ({ href: `/industries#${s.slug}`, label: s.title }))], ["coverage", "Coverage", COVERAGE], ["resources", "Resources", RESOURCES]] as [string, string, Sub[]][]).map(([k, label, subs]) => (

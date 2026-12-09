@@ -5,7 +5,6 @@ import { Visual } from "@/components/ui/Visual";
 import { Gallery } from "@/components/home/Gallery";
 import { Testimonials } from "@/components/home/Testimonials";
 import { getGallery, getTestimonials } from "@/lib/content";
-import { SITE } from "@/lib/seed-data";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -36,7 +35,7 @@ export default async function About() {
       <Section tone="navy" id="credentials">
         <SectionHead eyebrow="Corporate Credentials" title="Verified details, stated plainly." />
         <Reveal><dl className="mt-10 grid gap-px bg-white/10 sm:grid-cols-2">
-          {[["Corporate status", "Federally incorporated Canadian company"], ["Service area", "Canada"], ["Personnel", "Licensed and appropriately trained"], ["Corporate reference", SITE.reference]].map(([a, b]) => <div key={a} className="bg-navy p-6"><dt className="eyebrow">{a}</dt><dd className="mt-2">{b}</dd></div>)}
+          {[["Corporate status", "Federally incorporated Canadian company"], ["Service area", "Canada"], ["Personnel", "Licensed and appropriately trained"]].map(([a, b]) => <div key={a} className="bg-navy p-6"><dt className="eyebrow">{a}</dt><dd className="mt-2">{b}</dd></div>)}
         </dl></Reveal>
       </Section>
       <Section tone="light">

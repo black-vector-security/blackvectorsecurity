@@ -63,7 +63,7 @@ body { background: var(--color-ink); color: var(--color-platinum); font-family: 
 .angled-ghost::before { content: ""; position: absolute; inset: 1px; z-index: -1; background: #0c0d10; clip-path: polygon(calc(var(--cut) - 1px) 0, 100% 0, calc(100% - var(--cut) + 1px) 100%, 0 100%); }
 .angled-ghost:hover { background: #fff; }
 .angled-btn { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-height: 54px; padding: 0 2.2rem; font-weight: 700; font-size: .9rem; letter-spacing: .04em; text-transform: uppercase; transition: background .3s, transform .3s; }
-.hero-title { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 600; line-height: 1.02; letter-spacing: -0.01em; font-size: clamp(2.6rem, 4.9vw, 5.2rem); }
+.hero-title { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 600; line-height: 1.02; letter-spacing: -0.01em; font-size: clamp(1.9rem, 4.4vw, 4.8rem); }
 .metal-text { background: linear-gradient(180deg, #f5f5f5 20%, #9aa0a8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* Never allow sideways page scroll (slide-in animations start off-axis). `clip` keeps sticky positioning working. */

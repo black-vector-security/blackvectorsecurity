@@ -72,4 +72,3 @@ See `CHECKLIST.md`.
 
 ## Image uploads (MongoDB, serverless-safe)
 Admin images are uploaded via `POST /api/upload` (admin-only, folders `products|gallery|pages|misc`, JPG/PNG/WEBP/GIF, max 8 MB, file signature verified) and stored as binary in the `StoredUpload` collection. They are served from `GET /api/uploads/{folder}/{filename}` with immutable caching. Records store only the URL. Replacing/removing an image (or deleting a record) deletes its stored bytes. Nothing is written to disk. Legacy `/uploads/...` URLs render a placeholder. Note: Vercel limits serverless request bodies to about 4.5 MB, so keep photos under 4 MB there.
-- Set NEXT_PUBLIC_ONTARIO_LICENSE_NUMBER (in Vercel env vars) to show the PSIC agency licence number under the header and in the footer. Nothing is shown until it is set.
