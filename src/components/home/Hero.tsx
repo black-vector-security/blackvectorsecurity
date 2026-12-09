@@ -29,13 +29,15 @@ export function Hero({ desktopUrl, mobileUrl, alt }: { desktopUrl?: string; mobi
         </p>
 
         <h1 className="hero-title mt-8 max-w-4xl">
-          <span className="metal-text block">Precision in Execution.</span>
-          <span className="metal-text block">Protection in Action.</span>
-          <span className="block text-crimson">Power in Performance.</span>
+          <span className="metal-text block">Built on Precision.</span>
+          <span className="metal-text block">Driven by Protection.</span>
+          <span className="block text-crimson">Defined by Integrity.</span>
         </h1>
         <span className="mt-7 block h-[3px] w-20 bg-crimson" aria-hidden />
 
-        <p className="mt-8 max-w-[38rem] text-lg leading-[1.6] text-platinum sm:text-[22px]">
+        <p className="mt-8 text-sm font-semibold uppercase tracking-[0.16em] text-silver sm:text-base">Trusted Security Solutions for Every Situation</p>
+
+        <p className="mt-5 max-w-[38rem] text-lg leading-[1.6] text-platinum sm:text-[22px]">
           Integrated security, risk management, and protective solutions for businesses, organizations, and critical assets across <b className="font-medium text-crimson">Canada</b>.
         </p>
 

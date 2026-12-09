@@ -4,7 +4,7 @@ export const SITE = {
   name: "Black Vector Security Group Inc.", brand: "BLACK VECTOR SECURITY", url: "https://www.blackvectorsecurity.com",
   email: "info@blackvectorsecurity.com", email2: "clientservices@blackvectorsecurity.com", phone: "+1 (825) 777-0057", phoneHref: "tel:+18257770057",
   instagram: "https://www.instagram.com/black_vector_security/", licence: "30000454", motto: "PRECISION • PROTECTION • POWER",
-  headline: "Precision in Execution. Protection in Action. Power in Performance.", sub: "Integrated security, risk management and protective solutions for businesses, institutions and communities.",
+  headline: "Built on Precision. Driven by Protection. Defined by Integrity.", sub: "Integrated security, risk management and protective solutions for businesses, institutions and communities.",
   hours: "24-hour operations", regions: "Canada",
 };
 
@@ -54,7 +54,7 @@ const IND: [string, string, boolean][] = [
   ["Shelters, Respite & Community Facilities", "Respectful, de-escalation-focused security for shelters, respite centres and community facilities.", false],
   ["Special Events", "Crowd management and access control for temporary and recurring events.", false],
   ["Hotels & Hospitality", "Guest-aware security for hotels and hospitality venues.", true],
-  ["Education", "Security support for schools and educational institutions.", true],
+  ["Educational Institutions", "Security support for schools and educational institutions.", true],
   ["Critical Infrastructure & Utilities", "Protective coverage for critical infrastructure and utility sites.", true],
   ["Legal Professionals", "Confidential, discreet security solutions for law firms and legal-sector organizations.", true],
 ];
@@ -78,7 +78,7 @@ export const FAQS = [
 ].map(([question, answer], i) => ({ category: "General", question, answer, order: i, published: true }));
 
 export const HERO = [
-  { headline: "Precision in Execution. Protection in Action. Power in Performance.", description: "Professional security officers for modern corporate properties.", ctaText: "Request a Proposal", alt: "Illustrative placeholder: security officer at a corporate building", order: 0 },
+  { headline: "Built on Precision. Driven by Protection. Defined by Integrity.", description: "Professional security officers for modern corporate properties.", ctaText: "Request a Proposal", alt: "Illustrative placeholder: security officer at a corporate building", order: 0 },
   { headline: "Intelligence. Visibility. Control.", description: "Monitoring and dispatch coordination built on documented procedures.", ctaText: "Explore Technology", alt: "Illustrative placeholder: monitoring centre", order: 1 },
   { headline: "Mobile Response, Supervised.", description: "Patrol and alarm response for commercial facilities.", ctaText: "Explore Mobile Security", alt: "Illustrative placeholder: patrol vehicle at dusk", order: 2 },
 ];
