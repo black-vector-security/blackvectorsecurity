@@ -9,9 +9,16 @@ export type Item = {
   lists: { heading: string; items: string[] }[]; ctaHref: string;
 };
 
+/** Dedicated photography per item (CMS images still take priority). */
+const SERVICE_IMAGES: Record<string, { src: string; alt: string; position?: string }> = {
+  "k-9-security": { src: "/images/site/k9.webp", alt: "Security K-9 wearing a Black Vector harness, watching over a city skyline", position: "center 60%" },
+};
+
 export function Explorer({ items, groups, kind }: { items: Item[]; groups: { slug: string; title: string }[]; kind: "service" | "industry" }) {
   const [q, setQ] = useState("");
   const [g, setG] = useState("all");
+  // Stable per-item index so filtering never reshuffles pictures.
+  const tones = useMemo(() => new Map(items.map((i, n) => [i.slug, n])), [items]);
   const [open, setOpen] = useState<string | null>(null);
 
   useEffect(() => {
@@ -51,7 +58,7 @@ export function Explorer({ items, groups, kind }: { items: Item[]; groups: { slu
                   </button>
                   {isOpen && (
                     <div id={`p-${it.slug}`} className="grid gap-8 border-t border-white/10 p-5 lg:grid-cols-[1fr_1.2fr]">
-                      <Visual src={it.imageUrl} alt={it.imageAlt} label={it.title} tone={k} className="group aspect-[4/3] w-full" />
+                      <Visual src={it.imageUrl || SERVICE_IMAGES[it.slug]?.src} alt={it.imageAlt || SERVICE_IMAGES[it.slug]?.alt} position={SERVICE_IMAGES[it.slug]?.position} label={it.title} tone={tones.get(it.slug) ?? k} className="group aspect-[4/3] w-full" />
                       <div>
                         <p className="leading-relaxed text-silver">{it.body}</p>
                         {it.lists.filter((l) => l.items.length).map((l) => (

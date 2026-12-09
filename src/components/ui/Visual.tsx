@@ -12,13 +12,18 @@ const STOCK = [
   { src: "/images/site/plaza.webp", alt: "Illuminated corporate plaza at night" },
 ];
 
-export function Visual({ src, alt, label, className = "", sizes = "(min-width:1024px) 50vw, 100vw", priority = false, tone = 0 }: {
-  src?: string; alt?: string; label?: string; className?: string; sizes?: string; priority?: boolean; tone?: number;
+/** Different crops of the same photo, so a long list never shows an identical frame twice in a row. */
+const CROPS = ["center", "15% 30%", "85% 70%", "20% 80%", "80% 20%", "50% 0%"];
+
+export function Visual({ src, alt, label, className = "", sizes = "(min-width:1024px) 50vw, 100vw", priority = false, tone = 0, position }: {
+  src?: string; alt?: string; label?: string; className?: string; sizes?: string; priority?: boolean; tone?: number; position?: string;
 }) {
-  const stock = STOCK[Math.abs(tone) % STOCK.length];
+  const t = Math.abs(tone);
+  const stock = STOCK[t % STOCK.length];
+  const crop = position || (t < STOCK.length ? "center" : CROPS[Math.floor(t / STOCK.length) % CROPS.length]);
   return (
     <div className={`${className.includes("absolute") ? "" : "relative"} overflow-hidden bg-obsidian ${className}`}>
-      <Image src={src || stock.src} alt={src ? alt || label || "" : alt || stock.alt} fill sizes={sizes} priority={priority} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+      <Image src={src || stock.src} alt={src ? alt || label || "" : alt || stock.alt} fill sizes={sizes} priority={priority} style={{ objectPosition: crop }} className="object-cover transition-transform duration-700 group-hover:scale-105" />
     </div>
   );
 }
