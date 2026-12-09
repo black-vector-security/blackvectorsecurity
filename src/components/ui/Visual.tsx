@@ -8,7 +8,7 @@ const STOCK = [
   { src: "/images/site/skyline.webp", alt: "Canadian and Alberta flags above a city skyline at dusk" },
   { src: "/images/site/officer-vest.webp", alt: "Security officer on patrol outside a corporate building" },
   { src: "/images/site/building.webp", alt: "Modern corporate building at dusk" },
-  { src: "/images/site/patrol.webp", alt: "Security officer patrolling a corporate plaza with a vehicle nearby" },
+  { src: "/images/site/patrol-vest.webp", alt: "Security officer patrolling a corporate plaza with a vehicle nearby" },
   { src: "/images/site/plaza.webp", alt: "Illuminated corporate plaza at night" },
 ];
 
