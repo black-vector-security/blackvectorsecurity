@@ -4,6 +4,7 @@ import { CtaBand, PageHero, Section, SectionHead } from "@/components/ui/blocks"
 import { Stagger, StaggerItem } from "@/components/animations";
 import { Visual } from "@/components/ui/Visual";
 import { getLocations } from "@/lib/content";
+import { PROVINCES } from "@/lib/provinces";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export default async function Locations() {
     <>
       <PageHero eyebrow="Locations" title="Across Canada." text="Contact us to discuss coverage for your province and site." />
       <Section tone="dark">
-        <SectionHead eyebrow="Coverage" title="Where we operate." text="Coverage and response arrangements are confirmed individually during the proposal process." />
+        <SectionHead eyebrow="Offices" title="Our offices." text="Our head office is in Alberta, with a regional office in Ontario. We serve clients across Canada." />
         <Stagger className="mt-12 grid gap-6 md:grid-cols-2">
           {locs.map((l, k) => (
             <StaggerItem key={l.slug}><article id={l.slug} className="group relative min-h-[380px] overflow-hidden border border-white/10">
@@ -28,6 +29,7 @@ export default async function Locations() {
             </article></StaggerItem>
           ))}
         </Stagger>
+        <div className="mt-14 border border-white/10 bg-panel p-8"><p className="eyebrow">Coverage</p><h2 className="mt-1 font-[var(--font-display)] text-2xl font-extrabold">Serving clients across Canada.</h2><p className="mt-3 max-w-2xl text-silver">Coverage and response arrangements for every province and territory are confirmed individually during the proposal process.</p><ul className="mt-6 flex flex-wrap gap-2">{PROVINCES.map((n) => <li key={n} className="border border-white/10 px-3 py-1.5 text-sm text-silver">{n}</li>)}</ul></div>
       </Section>
       <CtaBand />
     </>

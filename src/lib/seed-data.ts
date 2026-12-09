@@ -84,8 +84,8 @@ export const HERO = [
 ];
 
 export const LOCATIONS = [
-  { province: "Ontario", slug: "ontario", description: "Licensed to operate in Ontario. Contact us to discuss coverage for your site.", published: true, order: 0 },
-  { province: "Alberta", slug: "alberta", description: "Licensed to operate in Alberta. Contact us to discuss coverage for your site.", published: true, order: 1 },
+  { province: "Alberta", slug: "alberta", description: "Head office", published: true, order: 0 },
+  { province: "Ontario", slug: "ontario", description: "Regional office", published: true, order: 1 },
 ];
 
 export const COURSES = ["Employee Orientation", "Professional Conduct", "Incident Reporting", "Workplace Safety", "Customer Service"];
