@@ -51,7 +51,7 @@ const IND: [string, string, boolean][] = [
   ["Industrial & Manufacturing", "Perimeter and asset protection for industrial and manufacturing facilities.", false],
   ["Warehousing & Logistics", "Yard, dock and inventory protection for warehousing and logistics operations.", false],
   ["Residential & Condominiums", "Patrol and access support for residential communities and condominiums.", false],
-  ["Shelters & Community Facilities", "Respectful, de-escalation-focused security for community facilities.", false],
+  ["Shelters, Respite & Community Facilities", "Respectful, de-escalation-focused security for shelters, respite centres and community facilities.", false],
   ["Special Events", "Crowd management and access control for temporary and recurring events.", false],
   ["Hotels & Hospitality", "Guest-aware security for hotels and hospitality venues.", true],
   ["Education", "Security support for schools and educational institutions.", true],
