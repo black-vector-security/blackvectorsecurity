@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: { default: "Black Vector Security | Precision, Protection and Power", template: "%s | Black Vector Security" },
   description: "Integrated security, risk management and protective solutions for businesses, institutions and communities across Canada.",
-  openGraph: { type: "website", images: [{ url: "/images/hero/hero-desktop-v2.webp", width: 1600, height: 900, alt: "Black Vector Security Group Inc." }], siteName: "Black Vector Security Group Inc.", locale: "en_CA" },
-  twitter: { card: "summary_large_image", images: ["/images/hero/hero-desktop-v2.webp"] },
+  openGraph: { type: "website", images: [{ url: "/images/hero/hero-desktop-v3.webp", width: 1600, height: 900, alt: "Black Vector Security Group Inc." }], siteName: "Black Vector Security Group Inc.", locale: "en_CA" },
+  twitter: { card: "summary_large_image", images: ["/images/hero/hero-desktop-v3.webp"] },
   icons: { icon: "/brand/black-vector-logo.webp" },
 };
 export const viewport: Viewport = { themeColor: "#101114" };
