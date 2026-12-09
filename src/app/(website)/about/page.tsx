@@ -25,7 +25,7 @@ export default async function About() {
           <div>
             <SectionHead light eyebrow="Company Overview" title="Operational discipline. Professional delivery." text="Our approach is built on operational discipline, accountability, proactive risk mitigation and professional service delivery. Our mission is to establish a higher standard of private security through professional personnel, effective leadership, innovative technology and reliable operational performance." />
           </div>
-          <MaskReveal><Visual src="/images/site/team.webp" alt="Black Vector Security officers on patrol in uniform vests marked Security" className="aspect-[14/11] w-full" /></MaskReveal>
+          <MaskReveal><Visual label="Professional personnel" tone={1} className="aspect-[14/11] w-full" /></MaskReveal>
         </div>
       </Section>
       <Section tone="dark">
