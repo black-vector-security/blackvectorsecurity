@@ -6,7 +6,7 @@ const FEATURES = [
   [ShieldCheck, "Professional", "Security Services"],
   [Layers, "Enterprise", "Risk Management"],
   [Building2, "Corporate &", "Commercial Protection"],
-  [MapPin, "Canada-wide", "Coverage"],
+  [MapPin, "Serving", "Canada"],
 ] as const;
 
 /** Static hero. Background defaults to the supplied artwork; a CMS hero slide with images overrides it. */

@@ -40,7 +40,7 @@ export default async function Home() {
       {/* Trust strip */}
       <section id="trust" className="border-y border-white/10 bg-ink">
         <Stagger className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-6 lg:grid-cols-4">
-          {[[<>24/<AnimatedCounter key="h" to={7} pad={0} /></>, "Operations"], [<MapPin key="m" size={44} className="inline text-crimson" />, "Canada-wide coverage"], [<ShieldCheck key="s" size={44} className="inline text-crimson" />, "Licensed, appropriately trained personnel"], [<Eye key="e" size={44} className="inline text-crimson" />, "Supervised, accountable operations"]].map(([n, l], k) => (
+          {[[<>24/<AnimatedCounter key="h" to={7} pad={0} /></>, "Operations"], [<MapPin key="m" size={44} className="inline text-crimson" />, "Canada"], [<ShieldCheck key="s" size={44} className="inline text-crimson" />, "Licensed, appropriately trained personnel"], [<Eye key="e" size={44} className="inline text-crimson" />, "Supervised, accountable operations"]].map(([n, l], k) => (
             <StaggerItem key={k} className="py-10 text-center"><p className="font-[var(--font-display)] text-5xl font-extrabold text-white">{n}</p><p className="mx-auto mt-3 max-w-[14rem] text-sm text-silver">{l}</p></StaggerItem>
           ))}
         </Stagger>
