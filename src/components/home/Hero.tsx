@@ -12,7 +12,7 @@ const FEATURES = [
 /** Static hero. Background defaults to the supplied artwork; a CMS hero slide with images overrides it. */
 export function Hero({ desktopUrl, mobileUrl, alt }: { desktopUrl?: string; mobileUrl?: string; alt?: string }) {
   const desktop = desktopUrl || "/images/hero/hero-desktop-v4.webp";
-  const mobile = mobileUrl || (desktopUrl ? desktopUrl : "/images/hero/hero-mobile.webp");
+  const mobile = mobileUrl || (desktopUrl ? desktopUrl : "/images/hero/hero-mobile-v4.webp");
   return (
     <section aria-label="Introduction" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink">
       <picture>
