@@ -53,7 +53,7 @@ export function CtaBand({ title = "Your Security. Our Responsibility.", text = "
 
 export const orgJsonLd = {
   "@context": "https://schema.org", "@type": "Organization", name: "Black Vector Security Group Inc.", url: "https://www.blackvectorsecurity.com",
-  logo: "https://www.blackvectorsecurity.com/brand/black-vector-logo.webp", email: "info@blackvectorsecurity.com", telephone: "+1-825-777-0057",
+  logo: "https://www.blackvectorsecurity.com/brand/black-vector-logo.webp", email: "info@blackvectorsecurity.com", telephone: "+1-587-400-9266",
   sameAs: ["https://www.instagram.com/black_vector_security/"], areaServed: { "@type": "Country", name: "Canada" },
 };
 export function JsonLd({ data }: { data: object }) {

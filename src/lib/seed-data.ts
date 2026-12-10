@@ -2,7 +2,7 @@ import { slugify } from "@/lib/validation";
 
 export const SITE = {
   name: "Black Vector Security Group Inc.", brand: "BLACK VECTOR SECURITY", url: "https://www.blackvectorsecurity.com",
-  email: "info@blackvectorsecurity.com", email2: "clientservices@blackvectorsecurity.com", phone: "+1 (825) 777-0057", phoneHref: "tel:+18257770057",
+  email: "info@blackvectorsecurity.com", email2: "clientservices@blackvectorsecurity.com", phone: "+1 587-400-9266", phoneHref: "tel:+15874009266",
   instagram: "https://www.instagram.com/black_vector_security/", licence: "30000454", motto: "PRECISION • PROTECTION • POWER",
   headline: "Built on Precision. Driven by Protection. Defined by Integrity.", sub: "Integrated security, risk management and protective solutions for businesses, institutions and communities.",
   hours: "24-hour operations", regions: "Canada",
