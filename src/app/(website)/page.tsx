@@ -22,10 +22,10 @@ export default async function Home() {
   const [{ services, industries, preview }, faqs, gallery, reviews, hero] = await Promise.all([getCatalogue(), getFaqs(), getGallery(), getTestimonials(), getHero()]);
   const first = (slug: string) => services.find((s) => s.categorySlug.startsWith(slug));
   const panels = [
-    { n: "01", title: "Physical Security & Protection", text: "Uniformed, K-9, asset protection, loss prevention and event security tailored to your site.", href: "/services#physical-security-protective-services", img: first("physical")?.imageUrl },
-    { n: "02", title: "Mobile Security & Response", text: "Scheduled and randomized patrols, alarm response and supervised rapid deployment.", href: "/services#mobile-security-response", img: first("mobile")?.imageUrl },
-    { n: "03", title: "Electronic Security & Surveillance", text: "Remote monitoring, CCTV and alarm installation, dispatch and integrated solutions.", href: "/services#electronic-security-surveillance", img: first("electronic")?.imageUrl },
-    { n: "04", title: "Industry-Specific Solutions", text: "Security shaped around the risks of retail, healthcare, industrial, residential and more.", href: "/industries" },
+    { n: "01", title: "Physical Security & Protection", text: "Uniformed, K-9, asset protection, loss prevention and event security tailored to your site.", href: "/services#physical-security-protective-services", img: first("physical")?.imageUrl || "/images/services/tactical-security.webp", pos: "center 28%" },
+    { n: "02", title: "Mobile Security & Response", text: "Scheduled and randomized patrols, alarm response and supervised rapid deployment.", href: "/services#mobile-security-response", img: first("mobile")?.imageUrl || "/images/services/mobile-patrol.webp", pos: "62% center" },
+    { n: "03", title: "Electronic Security & Surveillance", text: "Remote monitoring, CCTV and alarm installation, dispatch and integrated solutions.", href: "/services#electronic-security-surveillance", img: first("electronic")?.imageUrl || "/images/services/remote-video-monitoring.webp", pos: "38% center" },
+    { n: "04", title: "Industry-Specific Solutions", text: "Security shaped around the risks of retail, healthcare, industrial, residential and more.", href: "/industries", img: "/images/industries/retail-shopping-centres.webp", pos: "center 10%" },
   ];
   const primary = industries.filter((i) => !i.segment);
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) };
