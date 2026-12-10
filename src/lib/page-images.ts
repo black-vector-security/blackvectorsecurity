@@ -1,10 +1,11 @@
 /** Default photography per industry slug. Images uploaded in the admin always take priority. */
-export const INDUSTRY_IMAGES: Record<string, { src: string; alt: string }> = {
-  "warehousing-logistics": { src: "/images/industries/warehousing-logistics.webp", alt: "Security officer patrolling a warehouse aisle between pallet racking" },
-  "healthcare-institutional-facilities": { src: "/images/industries/healthcare-institutional-facilities.webp", alt: "Security officers walking through a hospital corridor" },
+export const INDUSTRY_IMAGES: Record<string, { src: string; alt: string; position?: string }> = {
+  "warehousing-logistics": { src: "/images/industries/warehousing-logistics.webp", alt: "Security officer patrolling a warehouse aisle between pallet racking", position: "center 30%" },
+  "healthcare-institutional-facilities": { src: "/images/industries/healthcare-institutional-facilities.webp", alt: "Security officers walking through a hospital corridor", position: "center 10%" },
+  "shelters-community-facilities": { src: "/images/industries/shelters-community-facilities.webp", alt: "Security officers supporting staff in a community shelter and respite space", position: "center 25%" },
 };
 
-export function withIndustryImage<T extends { slug: string; imageUrl?: string; imageAlt?: string }>(i: T): T {
+export function withIndustryImage<T extends { slug: string; imageUrl?: string; imageAlt?: string; imagePosition?: string }>(i: T): T {
   const d = INDUSTRY_IMAGES[i.slug];
-  return d && !i.imageUrl ? { ...i, imageUrl: d.src, imageAlt: i.imageAlt || d.alt } : i;
+  return d && !i.imageUrl ? { ...i, imageUrl: d.src, imageAlt: i.imageAlt || d.alt, imagePosition: d.position } : i;
 }

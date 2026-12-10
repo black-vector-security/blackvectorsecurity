@@ -75,7 +75,7 @@ export default async function Home() {
           <AutoScrollCarousel label="Industries we serve">
             {primary.map((ind, k) => (
               <Link key={ind.slug} href={`/industries#${ind.slug}`} className="group relative block h-[380px] w-[300px] shrink-0 overflow-hidden border border-white/10">
-                <Visual src={ind.imageUrl} label={ind.title} tone={k} className="absolute inset-0" sizes="300px" />
+                <Visual src={ind.imageUrl} position={ind.imagePosition} label={ind.title} tone={k} className="absolute inset-0" sizes="300px" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6"><p className="font-[var(--font-tech)] text-crimson">{String(k + 1).padStart(2, "0")}</p><h3 className="mt-1 font-[var(--font-display)] text-xl font-extrabold">{ind.title}</h3><ArrowRight className="mt-3 transition-transform group-hover:translate-x-2" size={18} /></div>
               </Link>

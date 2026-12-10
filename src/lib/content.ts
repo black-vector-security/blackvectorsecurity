@@ -5,7 +5,7 @@ import { withIndustryImage } from "@/lib/page-images";
 import { SERVICES, CATEGORIES, INDUSTRIES, FAQS, HERO, LOCATIONS } from "@/lib/seed-data";
 
 export type ServiceT = (typeof SERVICES)[number] & { _id?: string; imageUrl?: string; imageAlt?: string };
-export type IndustryT = (typeof INDUSTRIES)[number] & { _id?: string; imageUrl?: string; imageAlt?: string };
+export type IndustryT = (typeof INDUSTRIES)[number] & { _id?: string; imageUrl?: string; imageAlt?: string; imagePosition?: string };
 
 /** Legacy disk uploads (/uploads/...) no longer exist on serverless hosts; show a placeholder instead of a broken image. */
 const LEGACY_PLACEHOLDER = "/images/site/building.webp";

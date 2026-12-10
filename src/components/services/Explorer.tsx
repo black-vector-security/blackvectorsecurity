@@ -5,7 +5,7 @@ import { ArrowRight, ChevronDown, Search } from "lucide-react";
 import { Visual } from "@/components/ui/Visual";
 
 export type Item = {
-  slug: string; title: string; group: string; groupSlug: string; summary: string; body: string; imageUrl?: string; imageAlt?: string;
+  slug: string; title: string; group: string; groupSlug: string; summary: string; body: string; imageUrl?: string; imageAlt?: string; imagePosition?: string;
   lists: { heading: string; items: string[] }[]; ctaHref: string;
 };
 
@@ -69,7 +69,7 @@ export function Explorer({ items, groups, kind }: { items: Item[]; groups: { slu
                   </button>
                   {isOpen && (
                     <div id={`p-${it.slug}`} className="grid gap-8 border-t border-white/10 p-5 lg:grid-cols-[1fr_1.2fr]">
-                      <Visual src={it.imageUrl || SERVICE_IMAGES[it.slug]?.src} alt={it.imageAlt || SERVICE_IMAGES[it.slug]?.alt} position={SERVICE_IMAGES[it.slug]?.position} label={it.title} tone={tones.get(it.slug) ?? k} className="group aspect-[4/3] w-full" />
+                      <Visual src={it.imageUrl || SERVICE_IMAGES[it.slug]?.src} alt={it.imageAlt || SERVICE_IMAGES[it.slug]?.alt} position={SERVICE_IMAGES[it.slug]?.position ?? it.imagePosition} label={it.title} tone={tones.get(it.slug) ?? k} className="group aspect-[4/3] w-full" />
                       <div>
                         <p className="leading-relaxed text-silver">{it.body}</p>
                         {it.lists.filter((l) => l.items.length).map((l) => (

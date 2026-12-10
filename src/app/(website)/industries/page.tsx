@@ -14,7 +14,7 @@ export default async function Industries() {
   const { industries } = await getCatalogue();
   const items: Item[] = industries.map((i) => ({
     slug: i.slug, title: i.title, group: i.segment ? "Additional sectors" : "Primary industries", groupSlug: i.segment ? "additional" : "primary",
-    summary: i.shortDescription, body: i.fullDescription, imageUrl: i.imageUrl, imageAlt: i.imageAlt,
+    summary: i.shortDescription, body: i.fullDescription, imageUrl: i.imageUrl, imageAlt: i.imageAlt, imagePosition: i.imagePosition,
     lists: [{ heading: "Typical security needs", items: i.typicalNeeds }, { heading: "Security objectives", items: i.objectives }, { heading: "Relevant services", items: i.relatedServices }],
     ctaHref: `/request-proposal?industry=${encodeURIComponent(i.title)}`,
   }));
