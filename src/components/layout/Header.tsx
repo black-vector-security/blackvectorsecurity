@@ -54,18 +54,18 @@ export function Header({ industries }: { industries: Item[] }) {
   return (
     <header ref={bar} className="fixed inset-x-0 top-0 z-50" onMouseLeave={() => setOpen(null)}>
       <div className={`transition-colors duration-500 ${scrolled || open || drawer ? "border-b border-white/10 bg-ink/95 shadow-2xl backdrop-blur" : "bg-gradient-to-b from-ink/90 via-ink/60 to-transparent"}`}>
-        <nav aria-label="Primary" className="mx-auto flex h-[92px] sm:h-[108px] max-w-[1600px] items-center justify-between px-5 sm:px-8 xl:px-12">
-          <Link href="/" className="flex items-center gap-3 2xl:gap-5" aria-label="Black Vector Security home">
-            <Image src="/brand/black-vector-logo.webp" alt="" width={104} height={104} priority className="h-[62px] w-[62px] sm:h-[68px] sm:w-[68px] 2xl:h-[88px] 2xl:w-[88px]" />
+        <nav aria-label="Primary" className="mx-auto flex h-[92px] sm:h-[108px] max-w-[1600px] items-center justify-between px-5 sm:px-8 min-[1360px]:px-12">
+          <Link href="/" className="flex shrink-0 items-center gap-3 min-[1700px]:gap-5" aria-label="Black Vector Security home">
+            <Image src="/brand/black-vector-logo.webp" alt="" width={104} height={104} priority className="h-[62px] w-[62px] sm:h-[68px] sm:w-[68px] min-[1700px]:h-[88px] min-[1700px]:w-[88px]" />
             <span className="hidden h-12 w-px bg-white/25 sm:block" aria-hidden />
             <span className="whitespace-nowrap leading-none">
               <span className="sr-only">Black Vector Security</span>
-              <span aria-hidden className="block font-[var(--font-barlow)] text-[26px] font-bold uppercase tracking-[0.04em] text-silver sm:text-[26px] 2xl:text-[34px]">Black Vector</span>
-              <span aria-hidden className="mt-1 flex items-center gap-2 font-[var(--font-barlow)] text-[11px] font-medium uppercase tracking-[0.5em] text-silver/90 sm:text-[11px] 2xl:text-[13px]"><span className="h-px w-5 bg-silver/60" aria-hidden />Security<span className="h-px w-5 bg-silver/60" aria-hidden /></span>
+              <span aria-hidden className="block font-[var(--font-barlow)] text-[26px] font-bold uppercase tracking-[0.04em] text-silver min-[1360px]:text-[22px] min-[1500px]:text-[26px] min-[1700px]:text-[34px]">Black Vector</span>
+              <span aria-hidden className="mt-1 flex items-center gap-2 font-[var(--font-barlow)] text-[11px] font-medium uppercase tracking-[0.5em] text-silver/90 sm:text-[11px] min-[1700px]:text-[13px]"><span className="h-px w-5 bg-silver/60" aria-hidden />Security<span className="h-px w-5 bg-silver/60" aria-hidden /></span>
             </span>
           </Link>
 
-          <div className="hidden items-center gap-4 2xl:gap-8 xl:flex whitespace-nowrap">
+          <div className="hidden items-center gap-3 min-[1500px]:gap-5 min-[1700px]:gap-8 min-[1360px]:flex whitespace-nowrap">
             <Link href="/" className={cls(active("/") && path === "/")} aria-current={path === "/" ? "page" : undefined}>Home</Link>
             <Link href="/about" className={cls(active("/about"))} aria-current={active("/about") ? "page" : undefined}>About</Link>
             <Link href="/services" className={cls(active("/services"))} aria-current={active("/services") ? "page" : undefined}>Services</Link>
@@ -77,14 +77,14 @@ export function Header({ industries }: { industries: Item[] }) {
             <Link href="/request-proposal" className="angled angled-solid angled-btn !min-h-[50px] !px-6 !text-[13px] whitespace-nowrap">Request a Proposal <ArrowRight size={18} /></Link>
           </div>
 
-          <button type="button" className="grid h-12 w-12 place-items-center border border-white/25 text-white xl:hidden" aria-label={drawer ? "Close menu" : "Open menu"} aria-expanded={drawer} aria-controls="mobile-drawer" onClick={() => setDrawer(!drawer)}>
+          <button type="button" className="grid h-12 w-12 place-items-center border border-white/25 text-white min-[1360px]:hidden" aria-label={drawer ? "Close menu" : "Open menu"} aria-expanded={drawer} aria-controls="mobile-drawer" onClick={() => setDrawer(!drawer)}>
             {drawer ? <X /> : <Menu />}
           </button>
         </nav>
 
         <AnimatePresence>
           {open === "industries" && (
-            <m.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }} className="hidden border-t border-white/10 xl:block">
+            <m.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }} className="hidden border-t border-white/10 min-[1360px]:block">
               <div className="mx-auto grid max-w-7xl grid-cols-[260px_1fr] gap-10 px-6 py-8">
                 <div>
                   <p className="eyebrow">Industries We Serve</p>
@@ -104,7 +104,7 @@ export function Header({ industries }: { industries: Item[] }) {
 
       <AnimatePresence>
         {drawer && (
-          <m.div id="mobile-drawer" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="fixed inset-x-0 bottom-0 top-[92px] overflow-y-auto bg-obsidian px-6 py-6 xl:hidden">
+          <m.div id="mobile-drawer" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="fixed inset-x-0 bottom-0 top-[92px] overflow-y-auto bg-obsidian px-6 py-6 min-[1360px]:hidden">
             <ul className="space-y-1">
               {[{ href: "/", label: "Home" }, { href: "/about", label: "About" }, { href: "/services", label: "Services" }].map((n) => <li key={n.href}><Link href={n.href} className="block border-b border-white/10 py-3.5 text-lg font-semibold text-white">{n.label}</Link></li>)}
               {([["industries", "Industries", industries.map((s) => ({ href: `/industries#${s.slug}`, label: s.title }))], ["coverage", "Coverage", COVERAGE], ["resources", "Resources", RESOURCES]] as [string, string, Sub[]][]).map(([k, label, subs]) => (

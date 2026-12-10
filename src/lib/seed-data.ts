@@ -29,7 +29,6 @@ const S_: S[] = [
   ["Remote Video Monitoring", 2, "Video", "Surveillance monitoring, threat detection, verification and coordinated response.", "Remote surveillance monitoring with threat detection, verification and coordinated response."],
   ["CCTV & Surveillance System Installation", 2, "Camera", "Installation and configuration for commercial, industrial and residential requirements.", "Installation and configuration of surveillance systems for commercial, industrial and residential sites."],
   ["Security Alarm System Installation", 2, "Siren", "Intrusion detection, alarms, motion detectors and supporting technology.", "Intrusion detection, alarms, motion detectors and supporting technology."],
-  ["24/7 Surveillance & Monitoring", 2, "MonitorDot", "Continuous monitoring designed to detect suspicious activity and facilitate intervention.", "Continuous monitoring designed to detect suspicious activity and facilitate intervention."],
   ["Security Dispatch & Response Coordination", 2, "Radio", "Dedicated communication, incident escalation and coordinated mobile response.", "Dedicated communication, incident escalation and coordinated mobile response."],
   ["Integrated Security Solutions", 2, "Layers", "Customized guarding, surveillance, remote monitoring, alarm systems and mobile response.", "A customized combination of guarding, surveillance, remote monitoring, alarm systems and mobile response."],
 ];

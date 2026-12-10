@@ -11,7 +11,17 @@ export type Item = {
 
 /** Dedicated photography per item (CMS images still take priority). */
 const SERVICE_IMAGES: Record<string, { src: string; alt: string; position?: string }> = {
-  "mobile-patrol": { src: "/images/site/mobile-patrol.webp", alt: "Black Vector Security patrol vehicle with amber lights at dusk" },
+  "tactical-security": { src: "/images/services/tactical-security.webp", alt: "Tactical security officer in a black vest outside a corporate building at dusk", position: "center 35%" },
+  "asset-protection": { src: "/images/services/asset-protection.webp", alt: "Security officer guarding a secure vault and storage area", position: "center 30%" },
+  "loss-prevention": { src: "/images/services/loss-prevention.webp", alt: "Security team reviewing retail CCTV feeds in a monitoring room" },
+  "event-security": { src: "/images/services/event-security.webp", alt: "Security officers in suits at a formal event entrance" },
+  "mobile-patrol": { src: "/images/services/mobile-patrol.webp", alt: "Black Vector Security supervisor vehicle with amber lights at a commercial site" },
+  "alarm-response": { src: "/images/services/alarm-response.webp", alt: "Security officer checking a door after an alarm, with a patrol vehicle nearby" },
+  "remote-video-monitoring": { src: "/images/services/remote-video-monitoring.webp", alt: "Remote monitoring centre with a wall of camera feeds" },
+  "cctv-surveillance-system-installation": { src: "/images/services/cctv-installation.webp", alt: "Technician installing a CCTV camera at a building entrance" },
+  "security-alarm-system-installation": { src: "/images/services/alarm-installation.webp", alt: "Technicians installing and testing an alarm keypad" },
+  "security-dispatch-response-coordination": { src: "/images/services/dispatch-coordination.webp", alt: "Dispatch team coordinating patrol units on a map display" },
+  "integrated-security-solutions": { src: "/images/services/integrated-solutions.webp", alt: "Security officers using an integrated access control and CCTV dashboard" },
   "k-9-security": { src: "/images/site/k9.webp", alt: "Security K-9 wearing a Black Vector harness, watching over a city skyline", position: "center 60%" },
 };
 
