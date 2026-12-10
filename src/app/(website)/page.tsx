@@ -49,7 +49,7 @@ export default async function Home() {
       {/* About split */}
       <Section tone="navy">
         <div className="grid items-center gap-14 lg:grid-cols-2">
-          <MaskReveal className="relative"><Parallax amount={30}><Visual label="Professional personnel" tone={1} className="aspect-[14/11] w-full" /></Parallax></MaskReveal>
+          <MaskReveal className="relative"><Parallax amount={30}><Visual label="Professional personnel" tone={1} position="center 15%" className="aspect-[14/11] w-full" /></Parallax></MaskReveal>
           <div>
             <SectionHead eyebrow="About Black Vector" title="Security Built on Discipline. Driven by Precision." text="A federally incorporated Canadian security company delivering professional, intelligence-driven and client-focused solutions across commercial, retail, industrial, residential, institutional and government sectors." />
             <Stagger className="mt-8 grid gap-4 sm:grid-cols-3">
