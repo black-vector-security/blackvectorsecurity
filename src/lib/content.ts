@@ -1,6 +1,7 @@
 import "server-only";
 import { connectDb, hasDb } from "@/lib/mongodb";
 import { Service, ServiceCategory, Industry, FAQ, GalleryImage, Testimonial, HeroSlide, Location, Job } from "@/models";
+import { withIndustryImage } from "@/lib/page-images";
 import { SERVICES, CATEGORIES, INDUSTRIES, FAQS, HERO, LOCATIONS } from "@/lib/seed-data";
 
 export type ServiceT = (typeof SERVICES)[number] & { _id?: string; imageUrl?: string; imageAlt?: string };
@@ -13,7 +14,7 @@ const sort = { order: 1 as const };
 
 /** Published content for public pages. Falls back to seed content only when no DB is configured (preview mode). */
 export async function getCatalogue() {
-  if (!hasDb()) return { preview: true, categories: CATEGORIES, services: SERVICES as ServiceT[], industries: INDUSTRIES as IndustryT[] };
+  if (!hasDb()) return { preview: true, categories: CATEGORIES, services: SERVICES as ServiceT[], industries: (INDUSTRIES as IndustryT[]).map(withIndustryImage) };
   await connectDb();
   const [cats, svcs, inds] = await Promise.all([
     ServiceCategory.find({ published: true }).sort(sort).lean(),
@@ -22,7 +23,7 @@ export async function getCatalogue() {
   ]);
   const catSlug = new Map(cats.map((c) => [String((c as { _id: unknown })._id), (c as unknown as { slug: string }).slug]));
   const services = clean(svcs).map((s: Record<string, unknown>) => ({ ...s, categorySlug: catSlug.get(String(s.category)) ?? "" }));
-  return { preview: false, categories: clean(cats), services: services as unknown as ServiceT[], industries: clean(inds) as unknown as IndustryT[] };
+  return { preview: false, categories: clean(cats), services: services as unknown as ServiceT[], industries: (clean(inds) as unknown as IndustryT[]).map(withIndustryImage) };
 }
 
 export async function getFaqs() {
