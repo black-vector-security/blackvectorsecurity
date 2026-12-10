@@ -6,6 +6,7 @@ export const INDUSTRY_IMAGES: Record<string, { src: string; alt: string; positio
   "industrial-manufacturing": { src: "/images/industries/industrial-manufacturing.webp", alt: "Security officer speaking with manufacturing staff on a plant floor", position: "center 8%" },
   "retail-shopping-centres": { src: "/images/industries/retail-shopping-centres.webp", alt: "Security officer assisting a retail manager inside a shopping centre", position: "center 8%" },
   "construction-infrastructure": { src: "/images/industries/construction-infrastructure.webp", alt: "Security officer guarding a construction site entrance at dusk", position: "center 12%" },
+  "government-municipal-facilities": { src: "/images/industries/government-municipal-facilities.webp", alt: "Security officer outside a city hall at dusk", position: "center 12%" },
 };
 
 export function withIndustryImage<T extends { slug: string; imageUrl?: string; imageAlt?: string; imagePosition?: string }>(i: T): T {
