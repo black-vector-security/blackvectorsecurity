@@ -5,6 +5,9 @@ import Image from "next/image";
  * Replace per-item in /admin (CMS images always take priority).
  */
 const STOCK = [
+  { src: "/images/site/city-dusk.webp", alt: "Canadian flag and city skyline at dusk" },
+  { src: "/images/site/officers-pair.webp", alt: "Security officers on patrol outside a glass office building at dusk" },
+  { src: "/images/site/plaza-lights.webp", alt: "Lit corporate plaza at dusk with a security officer on patrol" },
   { src: "/images/site/skyline.webp", alt: "Canadian and Alberta flags above a city skyline at dusk" },
   { src: "/images/site/officer-patch.webp", alt: "Security officer on patrol outside a corporate building" },
   { src: "/images/site/building.webp", alt: "Modern corporate building at dusk" },
