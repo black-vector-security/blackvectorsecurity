@@ -5,14 +5,14 @@ import Image from "next/image";
  * Replace per-item in /admin (CMS images always take priority).
  */
 const STOCK = [
-  { src: "/images/site/city-dusk.webp", alt: "Canadian flag and city skyline at dusk" },
-  { src: "/images/site/officers-pair.webp", alt: "Security officers on patrol outside a glass office building at dusk" },
-  { src: "/images/site/plaza-lights.webp", alt: "Lit corporate plaza at dusk with a security officer on patrol" },
   { src: "/images/site/skyline.webp", alt: "Canadian and Alberta flags above a city skyline at dusk" },
   { src: "/images/site/officer-patch.webp", alt: "Security officer on patrol outside a corporate building" },
   { src: "/images/site/building.webp", alt: "Modern corporate building at dusk" },
   { src: "/images/site/patrol.webp", alt: "Security officer patrolling a corporate plaza with a vehicle nearby" },
   { src: "/images/site/plaza.webp", alt: "Illuminated corporate plaza at night" },
+  { src: "/images/site/city-dusk.webp", alt: "Canadian flag and city skyline at dusk" },
+  { src: "/images/site/officers-pair.webp", alt: "Security officers on patrol outside a glass office building at dusk" },
+  { src: "/images/site/plaza-lights.webp", alt: "Lit corporate plaza at dusk with a security officer on patrol" },
 ];
 
 /** Different crops of the same photo, so a long list never shows an identical frame twice in a row. */
