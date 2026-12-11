@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default async function Contact() {
   const faqs = await getFaqs();
-  const rows = [[Phone, "Phone", SITE.phone, SITE.phoneHref], [Mail, "Email", SITE.email, `mailto:${SITE.email}`], [Mail, "Client services", SITE.email2, `mailto:${SITE.email2}`], [MapPin, "Region", SITE.regions, ""], [Clock, "Hours", SITE.hours, ""], [AtSign, "Instagram", "@black_vector_security", SITE.instagram]] as const;
+  const rows = [[Phone, "Phone", SITE.phone, SITE.phoneHref], [Mail, "Email", SITE.email, `mailto:${SITE.email}`], [Mail, "Client services", SITE.email2, `mailto:${SITE.email2}`], [MapPin, "Region", SITE.regions, ""], [Clock, "Hours", SITE.hours, ""], [AtSign, "Instagram", "@black_vector_security", SITE.instagram], [AtSign, "X", "@blackvect0r", SITE.x]] as const;
   return (
     <>
       <PageHero eyebrow="Contact Us" title="Speak with our team." text="Send us a message or call us directly. For a quote, use the proposal form." cta={false} />

@@ -54,7 +54,7 @@ export function CtaBand({ title = "Comprehensive Security Solutions.", text = "T
 export const orgJsonLd = {
   "@context": "https://schema.org", "@type": "Organization", name: "Black Vector Security Group Inc.", url: "https://www.blackvectorsecurity.com",
   logo: "https://www.blackvectorsecurity.com/brand/black-vector-logo.webp", email: "info@blackvectorsecurity.com", telephone: "+1-587-400-9266",
-  sameAs: ["https://www.instagram.com/black_vector_security/"], areaServed: { "@type": "Country", name: "Canada" },
+  sameAs: ["https://www.instagram.com/black_vector_security/", "https://x.com/blackvect0r"], areaServed: { "@type": "Country", name: "Canada" },
 };
 export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;

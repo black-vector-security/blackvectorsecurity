@@ -31,6 +31,7 @@ export function Footer() {
             <li><a href={`mailto:${SITE.email2}`} className="break-all hover:text-white">{SITE.email2}</a></li>
             <li>{SITE.regions}</li><li>{SITE.hours}</li>
             <li><a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-white">Instagram</a></li>
+            <li><a href={SITE.x} target="_blank" rel="noopener noreferrer" className="hover:text-white">X (Twitter)</a></li>
             <li><a href="/contact#privacy" className="hover:text-white">Privacy information</a></li>
           </ul>
         </div>
