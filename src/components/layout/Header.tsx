@@ -9,7 +9,7 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 type Item = { title: string; slug: string };
 type Sub = { href: string; label: string };
 const COVERAGE: Sub[] = [{ href: "/locations", label: "Coverage across Canada" }];
-const RESOURCES: Sub[] = [{ href: "/technology", label: "Technology & Innovation" }, { href: "/security-consulting", label: "Security Consulting & Risk Advisory" }, { href: "/careers", label: "Careers" }, { href: "/training", label: "Vector Access" }];
+const RESOURCES: Sub[] = [{ href: "/technology", label: "Technology & Innovation" }, { href: "/security-consulting", label: "Security Consulting" }, { href: "/careers", label: "Careers" }, { href: "/training", label: "Vector Access" }];
 
 export function Header({ industries }: { industries: Item[] }) {
   const path = usePathname();
