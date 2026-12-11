@@ -11,6 +11,7 @@ export type Item = {
 
 /** Dedicated photography per item (CMS images still take priority). */
 const SERVICE_IMAGES: Record<string, { src: string; alt: string; position?: string }> = {
+  "uniformed-security": { src: "/images/services/uniformed-security.webp", alt: "Security officers at a lobby desk and entrance monitoring access and CCTV", position: "center 35%" },
   "tactical-security": { src: "/images/services/tactical-security.webp", alt: "Tactical security officer in a black vest outside a corporate building at dusk", position: "center 35%" },
   "asset-protection": { src: "/images/services/asset-protection.webp", alt: "Security officer guarding a secure vault and storage area", position: "center 30%" },
   "loss-prevention": { src: "/images/services/loss-prevention.webp", alt: "Security team reviewing retail CCTV feeds in a monitoring room" },

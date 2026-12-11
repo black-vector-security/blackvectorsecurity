@@ -22,8 +22,8 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
     setBusy(false);
   }
   return (
-    <div className="bg-metal relative grid min-h-dvh place-items-center px-6">
-      <div className="bg-grid absolute inset-0" />
+    <div className={`relative grid min-h-dvh place-items-center px-6 ${scope === "LEARNER" ? "bg-ink bg-cover bg-center" : "bg-metal"}`} style={scope === "LEARNER" ? { backgroundImage: "url(/images/site/vector-access-map.webp)" } : undefined}>
+      {scope !== "LEARNER" && <div className="bg-grid absolute inset-0" />}
       <form onSubmit={submit} className="relative w-full max-w-md border border-white/15 bg-obsidian/90 p-8 backdrop-blur" aria-label={title}>
         <Image src="/brand/black-vector-logo.webp" alt="Black Vector Security" width={72} height={72} className="mx-auto" />
         <h1 className="mt-4 text-center font-[var(--font-display)] text-2xl font-extrabold">{title}</h1>

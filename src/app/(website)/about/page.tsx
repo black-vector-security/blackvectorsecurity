@@ -44,7 +44,7 @@ export default async function About() {
         <div className="max-w-4xl">
           <Reveal dir="right"><p className="eyebrow">The Black Vector Standard</p></Reveal>
           <h2 className="h-section mt-3">Built on Discipline. Defined by Integrity.</h2>
-          <Reveal delay={0.2}><p className="body-lg mt-5 text-silver">Black Vector Security Group Inc. is a Canadian security organization specializing in comprehensive protective services, risk management and integrated security solutions. Our approach is built on operational excellence, professional accountability and technology-driven innovation.</p></Reveal>
+          <Reveal delay={0.2}><p className="body-lg mt-5 text-silver">Black Vector Security Group Inc. is a Canadian organization specializing in comprehensive protective services, risk management and integrated security solutions. Our approach is built on operational excellence, professional accountability and technology-driven innovation.</p></Reveal>
         </div>
         <Stagger className="mt-12 grid gap-10 border-t border-white/15 pt-12 sm:grid-cols-2 lg:grid-cols-4">
           {STANDARD.map(([Icon, t, d]) => <StaggerItem key={t}><Icon className="text-crimson" size={34} strokeWidth={1.5} aria-hidden /><h3 className="mt-5 font-[var(--font-display)] text-xl font-extrabold">{t}</h3><p className="mt-2 text-silver">{d}</p></StaggerItem>)}

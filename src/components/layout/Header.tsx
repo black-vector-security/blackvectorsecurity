@@ -9,7 +9,7 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 type Item = { title: string; slug: string };
 type Sub = { href: string; label: string };
 const COVERAGE: Sub[] = [{ href: "/locations", label: "Coverage across Canada" }];
-const RESOURCES: Sub[] = [{ href: "/technology", label: "Technology & Innovation" }, { href: "/security-consulting", label: "Security Consulting" }, { href: "/careers", label: "Careers" }, { href: "/training", label: "Vector Access" }];
+const RESOURCES: Sub[] = [{ href: "/technology", label: "Technology & Innovation" }, { href: "/security-consulting", label: "Consulting & Risk Advisory" }, { href: "/careers", label: "Careers" }, { href: "/training", label: "Vector Access" }];
 
 export function Header({ industries }: { industries: Item[] }) {
   const path = usePathname();
@@ -44,7 +44,7 @@ export function Header({ industries }: { industries: Item[] }) {
   const dropdown = (id: string, items: Sub[]) => (
     <AnimatePresence>
       {open === id && (
-        <m.ul initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.2 }} className="absolute left-1/2 top-full mt-[18px] w-60 -translate-x-1/2 border border-white/10 border-t-crimson bg-obsidian py-2 shadow-2xl">
+        <m.ul initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.2 }} className="absolute left-1/2 top-full mt-[18px] w-64 -translate-x-1/2 border border-white/10 border-t-crimson bg-obsidian py-2 shadow-2xl">
           {items.map((m) => <li key={m.href}><Link href={m.href} className="block px-5 py-2.5 text-sm text-silver hover:bg-white/5 hover:text-white">{m.label}</Link></li>)}
         </m.ul>
       )}
