@@ -12,6 +12,7 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [entering, setEntering] = useState(false);
   const [spinning, setSpinning] = useState(false);
 
   async function submit(e: React.FormEvent) {
@@ -24,6 +25,7 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
       if (r.ok) {
         // Learner portal: let the logo complete three full twirls before entering.
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (scope === "LEARNER" && !reduce) setEntering(true);
         if (scope === "LEARNER" && !reduce) await new Promise((res) => setTimeout(res, Math.max(0, SPIN_MS - (Date.now() - started))));
         router.refresh(); return;
       }
@@ -34,8 +36,10 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
   return (
     <div className={`relative grid min-h-dvh place-items-center px-6 ${scope === "LEARNER" ? "bg-ink bg-cover bg-center" : "bg-metal"}`} style={scope === "LEARNER" ? { backgroundImage: "url(/images/site/vector-access-map.webp)" } : undefined}>
       {scope !== "LEARNER" && <div className="bg-grid absolute inset-0" />}
-      <form onSubmit={submit} className="relative w-full max-w-md border border-white/15 bg-obsidian/90 p-8 backdrop-blur" aria-label={title}>
-        <Image src="/brand/black-vector-logo.webp" alt="Black Vector Security" width={72} height={72} className={`mx-auto ${spinning && scope === "LEARNER" ? "logo-twirl" : ""}`} />
+      <form onSubmit={submit} className={`relative w-full max-w-md border p-8 transition-all duration-700 ${entering ? "pointer-events-none border-transparent bg-transparent backdrop-blur-0" : "border-white/15 bg-obsidian/90 backdrop-blur"}`} aria-label={title} aria-busy={entering}>
+        <Image src="/brand/black-vector-logo.webp" alt="Black Vector Security" width={72} height={72} className={`mx-auto transition-[scale] duration-[1200ms] ease-in-out ${entering ? "scale-[2.6]" : ""} ${spinning && scope === "LEARNER" ? "logo-twirl" : ""}`} />
+        <div className={`grid transition-[grid-template-rows,opacity] duration-700 ${entering ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"}`}>
+          <div className="overflow-hidden">
         <h1 className="mt-4 text-center font-[var(--font-display)] text-2xl font-extrabold">{title}</h1>
         {note && <p className="mt-2 text-center text-sm text-silver">{note}</p>}
         <label htmlFor="email" className="mt-6 block text-sm font-semibold">Email</label>
@@ -44,6 +48,8 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
         <input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className="field dark-field mt-1.5" />
         {error && <p role="alert" className="mt-4 border border-crimson bg-crimson/10 p-3 text-sm font-semibold text-red-300">{error}</p>}
         <button type="submit" disabled={busy} className="btn btn-primary mt-6 w-full justify-center disabled:opacity-60">{busy && <Loader2 size={18} className="animate-spin" />}Sign in</button>
+          </div>
+        </div>
       </form>
     </div>
   );
