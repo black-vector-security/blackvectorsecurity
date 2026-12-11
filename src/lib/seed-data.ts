@@ -55,7 +55,6 @@ const IND: [string, string, boolean][] = [
   ["Hotels & Hospitality", "Guest-aware security for hotels and hospitality venues.", true],
   ["Educational Institutions", "Security support for schools and educational institutions.", true],
   ["Critical Infrastructure & Utilities", "Protective coverage for critical infrastructure and utility sites.", true],
-  ["Legal Professionals", "Confidential, discreet security solutions for law firms and legal-sector organizations.", true],
 ];
 export const INDUSTRIES = IND.map(([title, shortDescription, segment], i) => ({
   title, slug: slugify(title), shortDescription, segment,
