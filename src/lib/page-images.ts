@@ -10,6 +10,7 @@ export const INDUSTRY_IMAGES: Record<string, { src: string; alt: string; positio
   "residential-condominiums": { src: "/images/industries/residential-condominiums.webp", alt: "Concierge security desk in a residential condominium lobby at night", position: "center 25%" },
   "corporate-commercial-properties": { src: "/images/industries/corporate-commercial-properties.webp", alt: "Security officer managing access control at a corporate lobby turnstile", position: "center 15%" },
   "hotels-hospitality": { src: "/images/industries/hotels-hospitality.webp", alt: "Security officers in suits at a hotel lobby front desk", position: "center 30%" },
+  "critical-infrastructure-utilities": { src: "/images/industries/critical-infrastructure-utilities.webp", alt: "Security officers at the access gate of an energy and utilities facility at dusk", position: "center 30%" },
 };
 
 export function withIndustryImage<T extends { slug: string; imageUrl?: string; imageAlt?: string; imagePosition?: string }>(i: T): T {
