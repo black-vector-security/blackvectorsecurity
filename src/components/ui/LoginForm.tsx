@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
+import { Medallion } from "@/components/ui/Medallion";
 
 const SPIN_MS = 6000; // 3 turns at 2s each, starting once sign-in succeeds
 
@@ -43,7 +44,11 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
     <div className={`relative grid min-h-dvh place-items-center px-6 ${scope === "LEARNER" ? "bg-ink bg-cover bg-center" : "bg-metal"}`} style={scope === "LEARNER" ? { backgroundImage: "url(/images/site/vector-access-map.webp)" } : undefined}>
       {scope !== "LEARNER" && <div className="bg-grid absolute inset-0" />}
       <form onSubmit={submit} className={`relative w-full max-w-md border p-8 transition-all duration-700 ${entering ? "pointer-events-none border-transparent bg-transparent backdrop-blur-0" : "border-white/15 bg-obsidian/90 backdrop-blur"}`} aria-label={title} aria-busy={entering}>
-        <Image src="/brand/black-vector-logo.webp" alt="Black Vector Security" width={640} height={640} sizes="640px" quality={95} priority className={`mx-auto h-20 w-20 transition-[scale] duration-[1200ms] ease-in-out ${entering ? "scale-[3.4]" : ""} ${entering ? "logo-twirl" : ""}`} />
+        <div className="relative mx-auto h-20 w-20">
+          {entering
+            ? <div className="medal-grow absolute left-1/2 top-1/2 -ml-[136px] -mt-[136px] h-[272px] w-[272px]"><Medallion size={272} /></div>
+            : <Image src="/brand/black-vector-logo.webp" alt="Black Vector Security" width={640} height={640} sizes="640px" quality={95} priority className="h-full w-full" />}
+        </div>
         <div className={`grid transition-[grid-template-rows,opacity] duration-700 ${entering ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"}`}>
           <div className="overflow-hidden">
         <h1 className="mt-4 text-center font-[var(--font-display)] text-2xl font-extrabold">{title}</h1>

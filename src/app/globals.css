@@ -110,3 +110,32 @@ img, video, svg { max-width: 100%; }
   .protected { display: none !important; }
   body::before { content: "Printing is disabled for confidential records."; display: block; padding: 2rem; font: 16px sans-serif; color: #000; }
 }
+
+/* Medallion: the logo as a heavy metal coin turning on its vertical axis. */
+.medal { position: relative; filter: drop-shadow(0 calc(10px * var(--k, 1)) calc(12px * var(--k, 1)) rgba(0, 0, 0, 0.55)); }
+.medal-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-9deg); }
+.medal-spin { position: absolute; inset: 0; transform-style: preserve-3d; }
+.medal-edge {
+  position: absolute; border-radius: 9999px; margin: calc(0.3px * var(--k, 1));
+  background:
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.16) 0deg 1.5deg, rgba(0, 0, 0, 0.28) 1.5deg 3deg),
+    conic-gradient(from 20deg, #61656e, #c8ccd3, #4b4f57, #e6e8ec, #3f434b, #b9bdc5, #5a5e66, #d4d7dc, #61656e);
+}
+.medal-face { position: absolute; inset: 0; backface-visibility: hidden; transform-style: preserve-3d; }
+.medal-bevel { position: absolute; border-radius: 9999px; pointer-events: none; box-shadow: inset 0 0 0 calc(1px * var(--k, 1)) rgba(255, 255, 255, 0.3), inset 0 0 calc(3px * var(--k, 1)) calc(1px * var(--k, 1)) rgba(0, 0, 0, 0.65), inset 0 calc(2px * var(--k, 1)) calc(3px * var(--k, 1)) rgba(255, 255, 255, 0.22); transform: translateZ(calc(1.5px * var(--k, 1))); }
+.medal-sheen, .medal-shade { position: absolute; border-radius: 9999px; pointer-events: none; transform: translateZ(calc(1.6px * var(--k, 1))); }
+.medal-sheen { background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.5) 48%, rgba(255, 255, 255, 0.08) 56%, transparent 68%); background-size: 260% 100%; mix-blend-mode: soft-light; }
+.medal-shade { background: radial-gradient(circle at 35% 30%, transparent 30%, #000 120%); opacity: 0; }
+.medal-ground { position: absolute; left: 14%; right: 14%; bottom: -16%; height: 8%; border-radius: 9999px; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent); }
+@keyframes medal-spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+@keyframes medal-sheen { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+@keyframes medal-shade { 0%, 50%, 100% { opacity: 0; } 25%, 75% { opacity: 0.55; } }
+@keyframes medal-ground { 0%, 50%, 100% { transform: scaleX(1); opacity: 1; } 25%, 75% { transform: scaleX(0.25); opacity: 0.6; } }
+@media (prefers-reduced-motion: no-preference) {
+  .medal-spin { animation: medal-spin 2s ease-in-out infinite; will-change: transform; }
+  .medal-sheen { animation: medal-sheen 2s ease-in-out infinite; }
+  .medal-shade { animation: medal-shade 2s ease-in-out infinite; }
+  .medal-ground { animation: medal-ground 2s ease-in-out infinite; }
+}
+@keyframes medal-grow { from { transform: scale(0.294); } to { transform: scale(1); } }
+.medal-grow { animation: medal-grow 1.2s ease-in-out both; transform-origin: center; }
