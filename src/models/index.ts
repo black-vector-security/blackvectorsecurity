@@ -90,6 +90,13 @@ export const SiteSettings = define("SiteSettings", { key: { type: String, requir
 export const PageContent = define("PageContent", { page: { type: String, required: true, unique: true }, data: Schema.Types.Mixed });
 export const SEOSettings = define("SEOSettings", { page: { type: String, required: true, unique: true }, title: String, description: String, ogImage: String, noindex: { type: Boolean, default: false } });
 /** Image bytes stored in MongoDB so uploads survive redeploys on read-only/serverless hosts. */
+export const ConsultationRequest = define("ConsultationRequest", {
+  fullName: String, jobTitle: String, organization: String, email: { type: String, index: true }, phone: String, industry: String, province: { type: String, index: true }, city: String,
+  assignments: [String], projectType: String, purpose: String, timeline: String, preferredDate: String, siteCount: String, propertyType: String, details: String, suggestedExpert: String, consent: Boolean,
+  status: { type: String, enum: STATUSES, default: "New", index: true }, notes: { type: String, maxlength: 4000 },
+  emailStatus: { type: String, enum: ["not-configured", "sent", "failed"], default: "not-configured" }, dedupeKey: { type: String, index: true },
+}, [[{ createdAt: -1 }]]);
+
 export const ResumeFile = define("ResumeFile", { originalName: String, mimeType: { type: String, required: true }, size: { type: Number, required: true }, data: { type: Buffer, required: true } });
 
 export const StoredUpload = define("StoredUpload", {

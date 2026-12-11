@@ -3,7 +3,7 @@ import { Reveal, MaskHeading } from "@/components/animations";
 import { Visual } from "@/components/ui/Visual";
 import { ArrowRight } from "lucide-react";
 
-export function PageHero({ eyebrow, title, text, img, cta = true }: { eyebrow: string; title: string; text: string; img?: string; cta?: boolean }) {
+export function PageHero({ eyebrow, title, text, img, cta = true, ctaHref = "/request-proposal", ctaLabel = "Request a Proposal" }: { eyebrow: string; title: string; text: string; img?: string; cta?: boolean; ctaHref?: string; ctaLabel?: string }) {
   return (
     <section className="relative overflow-hidden bg-ink pb-20 pt-44 lg:pt-52">
       <Visual src={img} label={title} tone={[0, 2, 3, 4][title.length % 4]} className="absolute inset-0 opacity-80" sizes="100vw" priority />
@@ -13,7 +13,7 @@ export function PageHero({ eyebrow, title, text, img, cta = true }: { eyebrow: s
         <p className="eyebrow">{eyebrow}</p>
         <MaskHeading as="h1" text={title} className="h-hero mt-4 max-w-4xl !text-[clamp(2.4rem,6vw,4.75rem)]" />
         <Reveal delay={0.3}><p className="body-lg mt-6 max-w-2xl text-silver">{text}</p></Reveal>
-        {cta && <Reveal delay={0.45}><Link href="/request-proposal" className="btn btn-primary mt-8">Request a Proposal <ArrowRight size={18} /></Link></Reveal>}
+        {cta && <Reveal delay={0.45}><Link href={ctaHref} className="btn btn-primary mt-8">{ctaLabel} <ArrowRight size={18} /></Link></Reveal>}
       </div>
       <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-crimson via-white/20 to-transparent" />
     </section>

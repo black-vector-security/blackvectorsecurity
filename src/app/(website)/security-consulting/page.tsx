@@ -33,7 +33,7 @@ const CREDENTIALS = [
 export default function SecurityConsulting() {
   return (
     <>
-      <PageHero eyebrow="Security Consulting & Risk Advisory" title="Expertise in Risk. Precision in Protection." text="Professional security consulting, risk assessments and strategic advisory services to help organizations identify vulnerabilities, strengthen protective measures and develop effective security programs tailored to their operational needs." />
+      <PageHero eyebrow="Security Consulting & Risk Advisory" ctaHref="/request-consultation" ctaLabel="Request a Consultation" title="Expertise in Risk. Precision in Protection." text="Professional security consulting, risk assessments and strategic advisory services to help organizations identify vulnerabilities, strengthen protective measures and develop effective security programs tailored to their operational needs." />
       <Section tone="light">
         <div className="grid gap-14 lg:grid-cols-2">
           <SectionHead light eyebrow="Consulting services" title="Practical, risk-based advice." text="Every engagement starts with an understanding of your premises, operations and risks." />
@@ -46,7 +46,7 @@ export default function SecurityConsulting() {
           <Stagger className="space-y-4">{CREDENTIALS.map((x) => <StaggerItem key={x} className="flex gap-4 border-t border-white/15 pt-4"><span className="mt-2.5 h-px w-6 shrink-0 bg-crimson" /><span>{x}</span></StaggerItem>)}</Stagger>
         </div>
         <Reveal><p className="mt-10 max-w-3xl text-silver">Our specialists apply their professional expertise to assess organizational security requirements, identify operational vulnerabilities and recommend practical, risk-based protective solutions.</p></Reveal>
-        <Reveal><Link href="/request-proposal" className="btn btn-primary mt-8">Request a Consultation</Link></Reveal>
+        <Reveal><Link href="/request-consultation" className="btn btn-primary mt-8">Request a Consultation</Link></Reveal>
         <Reveal><p className="mt-12 max-w-4xl border-t border-white/10 pt-6 text-[11px] leading-relaxed text-silver/70">Professional certifications and designations are held by individual consultants and not by Black Vector Security Group Inc. References to certifying organizations do not imply corporate certification, affiliation, sponsorship or endorsement. Consulting engagements are subject to professional availability, applicable qualifications and jurisdictional requirements.</p></Reveal>
       </Section>
       <CtaBand />

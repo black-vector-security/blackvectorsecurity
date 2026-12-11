@@ -26,6 +26,16 @@ export const proposalSchema = z.object({
   consent, website: trap,
 });
 
+import { ASSIGNMENTS, PROJECT_TYPES, PURPOSES, TIMELINES, SITE_COUNTS } from "@/lib/consulting";
+export const consultationSchema = z.object({
+  fullName: req(120), jobTitle: t(120).optional(), organization: req(160), email: z.email().max(200), phone: req(40, 7),
+  industry: req(160), province: z.enum(PROVINCES), city: req(100),
+  assignments: z.array(z.enum(ASSIGNMENTS)).min(1, "Select at least one assignment").max(12),
+  projectType: z.enum(PROJECT_TYPES), purpose: z.enum(PURPOSES), timeline: z.enum(TIMELINES), preferredDate: t(40).optional(),
+  siteCount: z.enum(SITE_COUNTS), propertyType: t(120).optional(), details: t(4000).optional(),
+  consent, website: trap,
+});
+
 export const loginSchema = z.object({ email: z.email().max(200), password: z.string().min(1).max(200) });
 
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);

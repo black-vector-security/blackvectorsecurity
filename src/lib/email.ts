@@ -7,6 +7,7 @@ export const emailConfigured = () => Boolean(process.env.SMTP_HOST && process.en
 export const RECIPIENTS = {
   contact: () => process.env.NOTIFY_CONTACT_TO || "info@blackvectorsecurity.com",
   proposal: () => process.env.NOTIFY_PROPOSAL_TO || "clientservices@blackvectorsecurity.com",
+  consultation: () => process.env.NOTIFY_PROPOSAL_TO || "clientservices@blackvectorsecurity.com",
   career: () => process.env.NOTIFY_CAREER_TO || "admin@blackvectorsecurity.com",
   admin: () => process.env.NOTIFY_ADMIN_TO || "admin@blackvectorsecurity.com",
 };
