@@ -4,7 +4,8 @@ import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { adminHandler } from "@/lib/admin-api";
 import { hashPassword, logout, validatePasswordStrength } from "@/lib/auth";
-import { AuditLog, User } from "@/models";
+import { logEvent } from "@/lib/audit";
+import { User } from "@/models";
 
 export const runtime = "nodejs";
 const out = (b: object, s = 200) => NextResponse.json(b, { status: s, headers: { "Cache-Control": "no-store" } });
@@ -20,7 +21,7 @@ export const PATCH = (req: Request) =>
     if (p.data.name) set.name = p.data.name;
     if (p.data.newPassword) set.passwordHash = await hashPassword(p.data.newPassword);
     await User.updateOne({ _id: s.id }, { $set: set, ...(p.data.newPassword ? { $inc: { sessionVersion: 1 } } : {}) });
-    await AuditLog.create({ actor: s.id, action: p.data.newPassword ? "change-password" : "update", target: "account", targetId: s.id });
+    await logEvent({ action: p.data.newPassword ? "account.change-password" : "account.update", actor: s.id, actorEmail: s.email, actorRole: s.role, target: "account", targetId: s.id });
     if (p.data.newPassword) await logout(); // all sessions revoked, including this one
     return out({ ok: true, signedOut: !!p.data.newPassword });
-  });
+  }, ["ADMIN", "RECRUITER"]);

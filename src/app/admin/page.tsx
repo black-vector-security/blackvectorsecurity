@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Admin", robots: { index: false, foll
 export default async function Admin({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
   if (!hasDb()) return <LoginForm scope="ADMIN" title="Admin CMS" note="The CMS is unavailable: MONGODB_URI is not configured." />;
   const s = await getSession();
-  if (!s || s.role !== "ADMIN") return <LoginForm scope="ADMIN" title="Admin CMS" note="Authorized personnel only." />;
+  if (!s || (s.role !== "ADMIN" && s.role !== "RECRUITER")) return <LoginForm scope="ADMIN" title="Admin CMS" note="Authorized personnel only." />;
   const { m } = await searchParams;
-  return <AdminApp name={s.name} module={(m ?? "overview").slice(0, 40)} />;
+  return <AdminApp name={s.name} module={(m ?? (s.role === "RECRUITER" ? "career-inquiries" : "overview")).slice(0, 40)} role={s.role} auditAccess={s.auditAccess} />;
 }

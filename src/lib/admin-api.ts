@@ -7,7 +7,9 @@ import { AuthError, assertSameOrigin, requireRole, type SessionUser } from "@/li
 import { RESOURCES, buildSchema, getResource, slugify, type Resource } from "@/lib/admin-resources";
 import { csvCell, escapeRegex, isObjectId } from "@/lib/validation";
 import { destroyAsset, cloudinaryConfigured } from "@/lib/cloudinary";
-import { AuditLog, User } from "@/models";
+import { User } from "@/models";
+import { logEvent } from "@/lib/audit";
+import { decryptBuffer } from "@/lib/crypto";
 import { deleteStoredUpload } from "@/lib/uploads";
 import "@/models";
 
@@ -16,10 +18,10 @@ const M = (r: Resource) => mongoose.models[r.model] as mongoose.Model<any>;
 const json = (body: object, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 /** Wraps every admin handler: origin check, DB connect, ADMIN role enforcement, uniform error mapping. */
-export async function adminHandler(req: Request, fn: (s: SessionUser) => Promise<NextResponse>) {
+export async function adminHandler(req: Request, fn: (s: SessionUser) => Promise<NextResponse>, roles: ("ADMIN" | "RECRUITER")[] = ["ADMIN"]) {
   try {
     if (req.method !== "GET") assertSameOrigin(req);
-    const s = await requireRole("ADMIN");
+    const s = await requireRole(roles);
     await connectDb();
     return await fn(s);
   } catch (e) {
@@ -78,8 +80,12 @@ async function cleanupImages(publicIds: string[], model: string, id: string) {
 }
 
 async function audit(s: SessionUser, action: string, r: Resource, id: string) {
-  await AuditLog.create({ actor: s.id, action, target: r.key, targetId: id }); // ids only, never content
+  await logEvent({ action: `record.${action}`, actor: s.id, actorEmail: s.email, actorRole: s.role, target: r.key, targetId: id }); // ids only, never content
 }
+
+/** Role-based access: recruiters only reach career applications. Admins reach everything. */
+export const RECRUITER_RESOURCES = ["career-inquiries"];
+export const canUseResource = (s: SessionUser, key: string) => s.role === "ADMIN" || (s.role === "RECRUITER" && RECRUITER_RESOURCES.includes(key));
 const reval = (r: Resource) => r.revalidate.forEach((p) => revalidatePath(p));
 
 export function resourceOr404(key: string) {
@@ -111,7 +117,7 @@ async function withRefLabels(r: Resource, rows: any[]) {
   return rows;
 }
 
-export async function listResource(r: Resource, url: URL) {
+export async function listResource(r: Resource, url: URL, s?: SessionUser) {
   const q: any = {};
   const sp = url.searchParams;
   const search = (sp.get("q") ?? "").trim().slice(0, 80);
@@ -134,6 +140,7 @@ export async function listResource(r: Resource, url: URL) {
     const rows = await M(r).find(q).sort({ createdAt: -1 }).limit(5000).lean();
     const cols = r.fields.map((f) => f.name);
     const csv = [["createdAt", ...cols].join(","), ...(rows as any[]).map((d) => [d.createdAt?.toISOString?.() ?? "", ...cols.map((c) => d[c])].map((v) => csvCell(Array.isArray(v) ? v.join("; ") : v)).join(","))].join("\r\n");
+    if (s) await logEvent({ action: "export", actor: s.id, actorEmail: s.email, actorRole: s.role, target: r.key, detail: `${(rows as any[]).length} records, csv` });
     return new NextResponse(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${r.key}-${new Date().toISOString().slice(0, 10)}.csv"`, "Cache-Control": "no-store" } });
   }
   const limit = Math.min(Math.max(parseInt(sp.get("limit") ?? "15", 10) || 15, 1), 50);

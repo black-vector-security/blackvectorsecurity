@@ -7,6 +7,7 @@ import { connectDb, DbConfigError } from "@/lib/mongodb";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 import { notifyAdmin, RECIPIENTS } from "@/lib/email";
 import { ResumeFile } from "@/models";
+import { decryptBuffer } from "@/lib/crypto";
 
 const MAX_BODY = 20_000;
 const fail = (error: string, status: number, extra: object = {}) => NextResponse.json({ ok: false, error, ...extra }, { status, headers: { "Cache-Control": "no-store" } });
@@ -44,8 +45,8 @@ export async function handleSubmission(req: Request, opts: { kind: string; schem
     const saved = await opts.model.create(doc); // confirm only after persistence
     let attachments: { filename: string; content: Buffer; contentType: string }[] | undefined;
     if (typeof data.resumeId === "string") {
-      const rf = (await ResumeFile.findById(data.resumeId).lean()) as { originalName?: string; mimeType: string; data: { buffer?: Uint8Array } & Uint8Array } | null;
-      if (rf) attachments = [{ filename: rf.originalName || "resume", content: Buffer.from((rf.data.buffer ?? rf.data) as Uint8Array), contentType: rf.mimeType }];
+      const rf = (await ResumeFile.findById(data.resumeId).lean()) as { encrypted?: boolean; originalName?: string; mimeType: string; data: { buffer?: Uint8Array } & Uint8Array } | null;
+      if (rf) attachments = [{ filename: rf.originalName || "resume", content: rf.encrypted ? decryptBuffer(Buffer.from((rf.data.buffer ?? rf.data) as Uint8Array)) : Buffer.from((rf.data.buffer ?? rf.data) as Uint8Array), contentType: rf.mimeType }];
     }
     const emailStatus = await notifyAdmin(opts.subject, { ...data, ...(opts.extra ? opts.extra(data) : {}) }, (opts.to ?? RECIPIENTS.admin)(), attachments);
     if ("emailStatus" in (opts.model.schema.paths as object)) await opts.model.updateOne({ _id: saved._id }, { emailStatus });

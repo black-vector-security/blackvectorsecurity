@@ -60,8 +60,8 @@ export function MediaLibrary() {
   );
 }
 
-type U = { id: string; name: string; email: string; role: string; disabled: boolean };
-export function UsersPanel() {
+type U = { id: string; name: string; email: string; role: string; disabled: boolean; auditAccess?: boolean };
+export function UsersPanel({ canGrantAudit = false }: { canGrantAudit?: boolean }) {
   const [users, setUsers] = useState<U[] | null>(null);
   const [f, setF] = useState({ name: "", email: "", role: "LEARNER", password: "" });
   const [busy, setBusy] = useState(false);
@@ -76,15 +76,48 @@ export function UsersPanel() {
       <form onSubmit={create} className="mt-6 grid gap-3 border border-white/10 bg-panel p-5 md:grid-cols-5" aria-label="Create account">
         <input required placeholder="Full name" aria-label="Full name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} className="field dark-field" />
         <input required type="email" placeholder="Email" aria-label="Email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} className="field dark-field" />
-        <select aria-label="Role" value={f.role} onChange={(e) => setF({ ...f, role: e.target.value })} className="field dark-field"><option value="LEARNER">Learner</option><option value="ADMIN">Admin</option></select>
+        <select aria-label="Role" value={f.role} onChange={(e) => setF({ ...f, role: e.target.value })} className="field dark-field"><option value="LEARNER">Learner</option><option value="RECRUITER">Recruiter</option><option value="ADMIN">Admin</option></select>
         <input required type="password" autoComplete="new-password" placeholder="Temporary password" aria-label="Temporary password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} className="field dark-field" />
         <button disabled={busy} className="btn btn-primary !min-h-12 justify-center disabled:opacity-60">Create</button>
         <p className="text-xs text-silver md:col-span-5">12+ characters with upper-case, lower-case and a number. Share the temporary password securely and ask the user to change it.</p>
       </form>
       <div className="mt-6 overflow-x-auto border border-white/10"><table className="w-full text-left text-sm"><thead className="bg-white/5 text-xs uppercase tracking-wider text-silver"><tr><th className="px-4 py-3">Name</th><th className="px-4 py-3">Email</th><th className="px-4 py-3">Role</th><th className="px-4 py-3">Status</th><th className="px-4 py-3 text-right">Actions</th></tr></thead>
-        <tbody>{users?.map((u) => <tr key={u.id} className="border-t border-white/10"><td className="px-4 py-3">{u.name}</td><td className="px-4 py-3">{u.email}</td><td className="px-4 py-3">{u.role}</td><td className="px-4 py-3">{u.disabled ? "Disabled" : "Active"}</td>
+        <tbody>{users?.map((u) => <tr key={u.id} className="border-t border-white/10"><td className="px-4 py-3">{u.name}</td><td className="px-4 py-3">{u.email}</td><td className="px-4 py-3"><select aria-label={`Role for ${u.email}`} value={u.role} onChange={(e) => { if (window.confirm(`Change ${u.email} to ${e.target.value}? Their sessions will be signed out.`)) patch(u.id, { role: e.target.value }, "Role updated."); }} className="field dark-field !min-h-9 !py-1 text-xs"><option value="LEARNER">Learner</option><option value="RECRUITER">Recruiter</option><option value="ADMIN">Admin</option></select>{u.role === "ADMIN" && u.auditAccess && <span className="mt-1 block text-[11px] text-silver">Activity Log access</span>}</td><td className="px-4 py-3">{u.disabled ? "Disabled" : "Active"}</td>
           <td className="space-x-2 whitespace-nowrap px-4 py-3 text-right"><button onClick={() => patch(u.id, { disabled: !u.disabled }, u.disabled ? "Enabled." : "Disabled and signed out.")} className="border border-white/20 px-3 py-2 text-xs hover:bg-white/10">{u.disabled ? "Enable" : "Disable"}</button>
+            {canGrantAudit && u.role === "ADMIN" && <button onClick={() => patch(u.id, { auditAccess: !u.auditAccess }, u.auditAccess ? "Activity Log access revoked." : "Activity Log access granted.")} className="border border-white/20 px-3 py-2 text-xs hover:bg-white/10">{u.auditAccess ? "Revoke log access" : "Grant log access"}</button>}
             <button onClick={() => { const p = window.prompt("New temporary password (12+ chars, upper, lower, number):"); if (p) patch(u.id, { password: p }, "Password reset; sessions revoked."); }} className="border border-white/20 px-3 py-2 text-xs hover:bg-white/10">Reset password</button></td></tr>)}</tbody></table></div>
+    </div>
+  );
+}
+
+type Ev = { seq: number; at: string; action: string; outcome: string; user: string; role: string; ip: string; target: string; targetId: string; detail: string };
+export function ActivityPanel() {
+  const [f, setF] = useState({ user: "", action: "", outcome: "", from: "", to: "" });
+  const [page, setPage] = useState(1);
+  const [d, setD] = useState<{ items: Ev[]; total: number; pages: number } | null>(null);
+  const [integrity, setIntegrity] = useState("");
+  const qs = (extra = "") => { const p = new URLSearchParams(Object.entries(f).filter(([, v]) => v)); return `${p.toString()}${extra}`; };
+  useEffect(() => { let live = true; api(`/api/admin/audit?${qs(`&page=${page}`)}`).then((r) => { if (live) setD(r.ok ? r.data : { items: [], total: 0, pages: 1 }); if (!r.ok) toast.error(r.data.error || "Could not load."); }); return () => { live = false; }; // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page, f]);
+  const verify = async () => { setIntegrity("Checking"); const r = await api("/api/admin/audit?verify=1"); setIntegrity(r.ok ? (r.data.ok ? `Verified: ${r.data.checked} entries intact, none altered or removed.` : `WARNING: ${r.data.tampered} altered and ${r.data.gaps} missing entries detected.`) : "Could not verify."); };
+  const set = (k: string, v: string) => { setPage(1); setF({ ...f, [k]: v }); };
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="font-[var(--font-display)] text-2xl font-extrabold">Activity Log</h1>
+        <div className="flex gap-2"><button onClick={verify} className="btn btn-ghost !min-h-10 text-sm">Verify integrity</button><a href={`/api/admin/audit?export=csv&${qs()}`} className="btn btn-ghost !min-h-10 text-sm"><Download size={16} />Export CSV</a></div></div>
+      <p className="mt-2 text-sm text-silver">Read-only record, kept for 24 months. Entries cannot be edited or deleted. Exports are recorded in this log.</p>
+      {integrity && <p role="status" className="mt-3 border border-white/15 bg-panel p-3 text-sm">{integrity}</p>}
+      <div className="mt-5 grid gap-3 md:grid-cols-5">
+        <input aria-label="User email" placeholder="User email" value={f.user} onChange={(e) => set("user", e.target.value)} className="field dark-field" />
+        <input aria-label="Action" placeholder="Action (e.g. login, record, training)" value={f.action} onChange={(e) => set("action", e.target.value)} className="field dark-field" />
+        <select aria-label="Outcome" value={f.outcome} onChange={(e) => set("outcome", e.target.value)} className="field dark-field"><option value="">All outcomes</option><option value="success">Success</option><option value="failure">Failure</option></select>
+        <input aria-label="From date" type="date" value={f.from} onChange={(e) => set("from", e.target.value)} className="field dark-field" />
+        <input aria-label="To date" type="date" value={f.to} onChange={(e) => set("to", e.target.value)} className="field dark-field" />
+      </div>
+      <div className="mt-5 overflow-x-auto border border-white/10"><table className="w-full text-left text-sm"><thead className="bg-white/5 text-xs uppercase tracking-wider text-silver"><tr>{["Date and time", "User", "Action", "Result", "IP", "Detail"].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
+        <tbody>{d === null && <tr><td colSpan={6} className="px-4 py-8 text-center"><Loader2 className="mx-auto animate-spin" /></td></tr>}{d?.items.length === 0 && <tr><td colSpan={6} className="px-4 py-8 text-center text-silver">No matching activity.</td></tr>}
+          {d?.items.map((e) => <tr key={e.seq} className="border-t border-white/10 align-top"><td className="whitespace-nowrap px-4 py-3">{new Date(e.at).toLocaleString()}</td><td className="px-4 py-3">{e.user || "unknown"}{e.role && <span className="block text-xs text-silver">{e.role}</span>}</td><td className="px-4 py-3">{e.action}{e.target && <span className="block text-xs text-silver">{e.target}</span>}</td><td className={`px-4 py-3 ${e.outcome === "failure" ? "text-red-300" : ""}`}>{e.outcome}</td><td className="px-4 py-3">{e.ip}</td><td className="px-4 py-3 text-silver">{e.detail}</td></tr>)}</tbody></table></div>
+      <div className="mt-4 flex items-center justify-between text-sm text-silver"><span>{d?.total ?? 0} entries</span><span className="flex items-center gap-2"><button disabled={page <= 1} onClick={() => setPage(page - 1)} className="border border-white/20 px-3 py-2 disabled:opacity-40">Previous</button>Page {page} of {d?.pages ?? 1}<button disabled={page >= (d?.pages ?? 1)} onClick={() => setPage(page + 1)} className="border border-white/20 px-3 py-2 disabled:opacity-40">Next</button></span></div>
     </div>
   );
 }

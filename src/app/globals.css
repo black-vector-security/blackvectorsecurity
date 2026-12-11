@@ -101,3 +101,12 @@ img, video, svg { max-width: 100%; }
 @media (prefers-reduced-motion: no-preference) {
   .logo-twirl { animation: logo-twirl 2s ease-in-out infinite; will-change: transform; }
 }
+
+/* Confidential portals: no text selection on displayed records (form fields stay usable) and no printing. */
+.protected { -webkit-user-select: none; user-select: none; }
+.protected input, .protected textarea, .protected select { -webkit-user-select: text; user-select: text; }
+.protected [readonly] { -webkit-user-select: none; user-select: none; }
+@media print {
+  .protected { display: none !important; }
+  body::before { content: "Printing is disabled for confidential records."; display: block; padding: 2rem; font: 16px sans-serif; color: #000; }
+}

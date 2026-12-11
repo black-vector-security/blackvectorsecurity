@@ -21,7 +21,9 @@ export const User = define("User", {
   name: { type: String, required: true, maxlength: 120 },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 200 },
   passwordHash: { type: String, required: true, select: false },
-  role: { type: String, enum: ["ADMIN", "LEARNER"], required: true },
+  role: { type: String, enum: ["ADMIN", "RECRUITER", "LEARNER"], required: true },
+  auditAccess: { type: Boolean, default: false },
+  lastActiveAt: { type: Date },
   disabled: { type: Boolean, default: false },
   sessionVersion: { type: Number, default: 0 },
   failedLogins: { type: Number, default: 0 },
@@ -97,7 +99,7 @@ export const ConsultationRequest = define("ConsultationRequest", {
   emailStatus: { type: String, enum: ["not-configured", "sent", "failed"], default: "not-configured" }, dedupeKey: { type: String, index: true },
 }, [[{ createdAt: -1 }]]);
 
-export const ResumeFile = define("ResumeFile", { originalName: String, mimeType: { type: String, required: true }, size: { type: Number, required: true }, data: { type: Buffer, required: true } });
+export const ResumeFile = define("ResumeFile", { encrypted: { type: Boolean, default: false }, originalName: String, mimeType: { type: String, required: true }, size: { type: Number, required: true }, data: { type: Buffer, required: true } });
 
 export const StoredUpload = define("StoredUpload", {
   folder: { type: String, required: true }, filename: { type: String, required: true }, mimeType: { type: String, required: true },
@@ -133,4 +135,17 @@ export const QuizAttempt = define("QuizAttempt", {
 });
 export const TrainingAnnouncement = define("TrainingAnnouncement", { title: { type: String, required: true, maxlength: 140 }, body: { type: String, maxlength: 2000 }, ...pub });
 export const AuditLog = define("AuditLog", { actor: { type: Schema.Types.ObjectId, ref: "User" }, action: String, target: String, targetId: String }, [[{ createdAt: -1 }]]);
+/** Append-only security activity log. 24-month retention (TTL). Entries are HMAC-signed and sequence-numbered so edits and deletions are detectable. */
+const activitySchema = new Schema({
+  seq: { type: Number, required: true, unique: true }, action: { type: String, required: true, index: true }, outcome: { type: String, enum: ["success", "failure"], default: "success" },
+  actor: String, actorEmail: { type: String, index: true }, actorRole: String, ip: String, target: String, targetId: String, detail: { type: String, maxlength: 500 },
+  sig: { type: String, required: true }, createdAt: { type: Date, default: Date.now, index: { expires: 63_072_000 } }, // 730 days
+}, { versionKey: false });
+for (const op of ["updateOne", "updateMany", "findOneAndUpdate", "replaceOne", "findOneAndReplace", "deleteOne", "deleteMany", "findOneAndDelete"] as const) {
+  activitySchema.pre(op as never, function () { throw new Error("Activity log entries are immutable."); });
+}
+activitySchema.pre("save", function () { if (!this.isNew) throw new Error("Activity log entries are immutable."); });
+export const ActivityLog: AnyModel = (mongoose.models.ActivityLog as AnyModel) || (mongoose.model("ActivityLog", activitySchema) as unknown as AnyModel);
+export const Counter = define("Counter", { name: { type: String, required: true, unique: true }, seq: { type: Number, default: 0 } });
+
 export const RateLimit = define("RateLimit", { key: { type: String, required: true, unique: true }, count: { type: Number, default: 0 }, expiresAt: { type: Date, required: true, index: { expires: 0 } } });

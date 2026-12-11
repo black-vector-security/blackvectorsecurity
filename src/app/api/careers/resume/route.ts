@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createHash } from "node:crypto";
 import { connectDb, DbConfigError } from "@/lib/mongodb";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
+import { encryptBuffer } from "@/lib/crypto";
 import { ResumeFile } from "@/models";
 
 export const runtime = "nodejs";
@@ -32,7 +33,7 @@ export async function POST(req: Request) {
     const ip = createHash("sha256").update(clientIp(req)).digest("hex").slice(0, 24);
     if (!(await rateLimit(`resume:${ip}`, 5, 600))) return out({ ok: false, error: "Too many uploads. Please try again later." }, 429);
     const name = file.name.replace(/[^A-Za-z0-9._ -]/g, "").slice(0, 120) || "resume";
-    const doc = await ResumeFile.create({ originalName: name, mimeType: type, size: data.length, data });
+    const doc = await ResumeFile.create({ originalName: name, mimeType: type, size: data.length, data: encryptBuffer(data), encrypted: true });
     return out({ ok: true, id: String(doc._id) }, 201);
   } catch (e) {
     if (e instanceof DbConfigError) return out({ ok: false, error: "Uploads are temporarily unavailable." }, 503);

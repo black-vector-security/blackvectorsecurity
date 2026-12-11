@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
 import { adminHandler } from "@/lib/admin-api";
+import { logEvent } from "@/lib/audit";
 import { UPLOAD_MAX_BYTES, UPLOAD_TYPES, isFolder, sniffType } from "@/lib/uploads";
 import { MediaAsset, StoredUpload } from "@/models";
 
@@ -9,7 +10,7 @@ const out = (b: object, s = 200) => NextResponse.json(b, { status: s, headers: {
 
 /** Admin-only image upload. Bytes go into MongoDB (no disk writes), so it works on read-only serverless hosts. */
 export const POST = (req: Request) =>
-  adminHandler(req, async () => {
+  adminHandler(req, async (s) => {
     const fd = await req.formData().catch(() => null);
     const file = fd?.get("file"), folder = String(fd?.get("folder") ?? "");
     if (!(file instanceof File)) return out({ success: false, error: "No file received." }, 400);
@@ -24,5 +25,6 @@ export const POST = (req: Request) =>
     await StoredUpload.create({ folder, filename, mimeType: real, size: data.length, data });
     const url = `/api/uploads/${folder}/${filename}`;
     await MediaAsset.create({ url, publicId: `db/${folder}/${filename}`, type: "image", bytes: data.length, format: ext });
+    await logEvent({ action: "media.upload", actor: s.id, actorEmail: s.email, actorRole: s.role, target: "media", targetId: filename });
     return out({ success: true, url, publicId: `db/${folder}/${filename}`, filename, size: data.length, folder }, 201);
   });

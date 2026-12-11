@@ -111,7 +111,7 @@ describe("public forms", () => {
 });
 
 describe("admin CRUD and publish visibility", () => {
-  const S = (async () => ({ id: "000000000000000000000001", name: "t", email: "t", role: "ADMIN" as const }));
+  const S = (async () => ({ id: "000000000000000000000001", name: "t", email: "t", role: "ADMIN" as const, auditAccess: false }));
   it("creates, publishes, hides and deletes a service; protects category relations", async () => {
     const s = await S();
     const cat = await (await api.createResource(api.resourceOr404("service-categories")!, s, { title: "Cat One", published: true })).json();

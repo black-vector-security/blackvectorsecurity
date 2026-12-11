@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { Protected } from "@/components/ui/Protected";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, ExternalLink, LogOut, PlayCircle } from "lucide-react";
 
 type Dash = { courses: { id: string; title: string; description?: string; category?: string; percent: number; status: string; completedAt: string | null }[]; announcements: { id: string; title: string; body?: string }[] };
@@ -20,7 +21,7 @@ export function LearnerApp({ name, dashboard, detail }: { name: string; dashboar
   const router = useRouter();
   const signOut = async () => { await fetch("/api/auth/logout", { method: "POST" }); router.refresh(); };
   return (
-    <div className="min-h-dvh bg-obsidian">
+    <Protected idleMinutes={30}><div className="min-h-dvh bg-obsidian">
       <header className="border-b border-white/10 bg-ink">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link href="/training" className="flex items-center gap-3"><Image src="/brand/black-vector-logo.webp" alt="" width={40} height={40} /><span className="font-[var(--font-display)] text-sm font-extrabold tracking-widest">BLACK VECTOR</span></Link>
@@ -30,7 +31,7 @@ export function LearnerApp({ name, dashboard, detail }: { name: string; dashboar
       <main className="mx-auto max-w-6xl px-6 py-10">
         {detail ? <Player key={detail.course.id} d={detail} /> : <Dashboard d={dashboard} />}
       </main>
-    </div>
+    </div></Protected>
   );
 }
 

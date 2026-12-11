@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { adminHandler, imageInUse } from "@/lib/admin-api";
+import { logEvent } from "@/lib/audit";
 import { destroyAsset, verifyAsset, cloudinaryConfigured } from "@/lib/cloudinary";
 import { escapeRegex } from "@/lib/validation";
 import { MediaAsset } from "@/models";
@@ -20,23 +21,25 @@ export const GET = (req: Request) =>
 
 /** Registers an uploaded asset after re-verifying it with Cloudinary (never trusts client-supplied metadata). */
 export const POST = (req: Request) =>
-  adminHandler(req, async () => {
+  adminHandler(req, async (s) => {
     if (!cloudinaryConfigured()) return out({ error: "Cloudinary is not configured." }, 503);
     const p = z.object({ publicId: z.string().max(300) }).safeParse(await req.json().catch(() => null));
     if (!p.success) return out({ error: "Invalid request." }, 422);
     try {
       const a = await verifyAsset(p.data.publicId);
       await MediaAsset.updateOne({ publicId: a.publicId }, { $set: a }, { upsert: true });
+      await logEvent({ action: "media.upload", actor: s.id, actorEmail: s.email, actorRole: s.role, target: "media", targetId: a.publicId });
       return out({ asset: a }, 201);
     } catch (e) { return out({ error: (e as Error).message }, 400); }
   });
 
 export const DELETE = (req: Request) =>
-  adminHandler(req, async () => {
+  adminHandler(req, async (s) => {
     const publicId = new URL(req.url).searchParams.get("publicId") ?? "";
     if (!publicId.startsWith("blackvector/") && !publicId.startsWith("db/")) return out({ error: "Invalid asset." }, 400);
     if (await imageInUse(publicId, "", "")) return out({ error: "This image is in use by published or draft content. Remove it from there first." }, 409);
     if (publicId.startsWith("db/")) await deleteStoredUpload(publicId); else await destroyAsset(publicId);
     await MediaAsset.deleteOne({ publicId });
+    await logEvent({ action: "media.delete", actor: s.id, actorEmail: s.email, actorRole: s.role, target: "media", targetId: publicId });
     return out({ ok: true });
   });

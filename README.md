@@ -72,3 +72,12 @@ See `CHECKLIST.md`.
 
 ## Image uploads (MongoDB, serverless-safe)
 Admin images are uploaded via `POST /api/upload` (admin-only, folders `products|gallery|pages|misc`, JPG/PNG/WEBP/GIF, max 8 MB, file signature verified) and stored as binary in the `StoredUpload` collection. They are served from `GET /api/uploads/{folder}/{filename}` with immutable caching. Records store only the URL. Replacing/removing an image (or deleting a record) deletes its stored bytes. Nothing is written to disk. Legacy `/uploads/...` URLs render a placeholder. Note: Vercel limits serverless request bodies to about 4.5 MB, so keep photos under 4 MB there.
+
+## Security, audit and compliance
+
+- **Activity Log** (`/admin?m=activity`): append-only, 24-month retention (MongoDB TTL), each entry numbered and HMAC-signed so edits or deletions are detectable ("Verify integrity"). Records sign-ins (success and failure), sign-outs and timeouts, user creation/changes/deactivation, role and access changes, record create/update/delete, uploads, downloads, exports, and training progress, assessments and completions, each with time, user, role and IP. Only administrators with Activity Log access can open or export it (`AUDIT_ADMIN_EMAILS` or the per-user grant). The app exposes no edit or delete path. Anyone holding raw database credentials could still alter data, so keep database access restricted; tampering would show in "Verify integrity".
+- **Roles**: ADMIN (everything), RECRUITER (career applications and resumes only), LEARNER (training portal). Enforced on every API route.
+- **Inactivity**: admin/recruiter sessions end after 20 minutes idle, learners after 30. Enforced server-side and by a client timer.
+- **Copy/print controls**: displayed records in the admin and learner portals block selection, copy, right-click, print and save shortcuts. This deters casual copying; it cannot stop screenshots.
+- **Exports/downloads**: ADMIN only (recruiters may download resumes); every export and download is logged.
+- **Encryption**: TLS in transit (HSTS enabled); MongoDB Atlas encrypts data at rest; resumes are additionally encrypted with AES-256-GCM before storage (`DATA_ENCRYPTION_KEY`, or derived from `AUTH_SECRET`). Keep the key backed up: encrypted resumes cannot be read without it.
