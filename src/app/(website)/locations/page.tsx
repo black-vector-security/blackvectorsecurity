@@ -17,7 +17,7 @@ export default async function Locations() {
   const locs = await getLocations();
   return (
     <>
-      <PageHero eyebrow="Locations" title="Across Canada." text="Contact us to discuss coverage for your province and site." />
+      <PageHero eyebrow="Locations" title="Across Canada." text="Contact us to discuss coverage for your province and site." img="/images/site/vector-access-map.webp" />
       <Section tone="dark">
         <SectionHead eyebrow="Offices" title="Our offices." text="Our head office is in Alberta, with a regional office in Ontario. We serve clients across Canada." />
         <Stagger className="mt-12 grid gap-6 md:grid-cols-2">
