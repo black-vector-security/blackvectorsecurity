@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { PROVINCES } from "@/lib/provinces";
 import { toast } from "sonner";
 import { contactSchema, careerSchema } from "@/lib/validation";
@@ -40,12 +41,24 @@ export function ContactForm() {
 
 export function CareerForm() {
   const f = useForm({ name: "", email: "", phone: "", province: "", interest: "", licenseStatus: "", experience: "", message: "", consent: false, website: "" });
+  const [resume, setResume] = useState<File | null>(null);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); if (f.busy) return;
     const p = careerSchema.safeParse(f.v);
     if (!p.success) { f.setErrors(Object.fromEntries(p.error.issues.map((i) => [String(i.path[0]), i.path[0] === "province" ? "Select a province" : i.message]))); return; }
     f.setBusy(true); f.setFormError("");
-    const r = await postJson("/api/careers", p.data);
+    let resumeId: string | undefined;
+    if (resume) {
+      if (resume.size > 5 * 1024 * 1024) { f.setBusy(false); f.setFormError("Resume must be 5 MB or smaller."); return; }
+      try {
+        const fd = new FormData(); fd.append("file", resume);
+        const up = await fetch("/api/careers/resume", { method: "POST", body: fd });
+        const uj = await up.json().catch(() => ({}));
+        if (!up.ok || !uj.id) { f.setBusy(false); f.setFormError(uj.error || "Resume upload failed. Please try again."); return; }
+        resumeId = uj.id;
+      } catch { f.setBusy(false); f.setFormError("Resume upload failed. Please try again."); return; }
+    }
+    const r = await postJson("/api/careers", { ...p.data, resumeId });
     f.setBusy(false);
     if (r.ok) { f.setDone(true); toast.success("Application interest received."); } else { f.setFormError(r.error!); if (r.fields) f.setErrors(r.fields); toast.error(r.error); }
   };
@@ -65,6 +78,7 @@ export function CareerForm() {
       </div>
       <Field label="Relevant experience" name="experience" error={e.experience}><textarea {...inputProps("experience", e.experience)} rows={3} maxLength={2000} className="field" value={f.v.experience} onChange={(x) => f.set("experience", x.target.value)} /></Field>
       <Field label="Message" name="message" error={e.message}><textarea {...inputProps("message", e.message)} rows={3} maxLength={2000} className="field" value={f.v.message} onChange={(x) => f.set("message", x.target.value)} /></Field>
+      <Field label="Resume (PDF or Word, up to 5 MB)" name="resume"><input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="field" onChange={(x) => setResume(x.target.files?.[0] ?? null)} /></Field>
       <ConsentBox checked={f.v.consent} onChange={(x) => f.set("consent", x)} error={e.consent} />
       {f.formError && <p role="alert" className="border border-crimson bg-red-50 p-3 text-sm font-semibold text-crimson">{f.formError}</p>}
       <SubmitButton busy={f.busy}>{f.busy ? "Submitting" : "Submit interest"}</SubmitButton>

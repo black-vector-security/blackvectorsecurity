@@ -98,6 +98,7 @@ export function FieldInput({ f, value, onChange, folder, error }: { f: Field; va
     case "ref": input = <RefSelect id={id} refKey={f.ref!} value={String(value ?? "")} onChange={onChange} />; break;
     case "image": input = <ImageField value={(value as ImageValue) ?? null} onChange={onChange} folder={folder ?? "general"} hideAlt={f.name !== "image"} />; break;
     case "quiz": input = <QuizEditor value={(value as Question[]) ?? []} onChange={onChange} />; break;
+    case "file": input = value ? <a href={`/api/admin/resume/${String(value)}`} className="btn btn-primary !min-h-10 text-sm">Download resume</a> : <p className="text-sm text-silver">No resume attached.</p>; break;
     default: input = <input id={id} maxLength={f.max} readOnly={f.readOnly} value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} className="field dark-field" />;
   }
   return (

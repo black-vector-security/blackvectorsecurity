@@ -13,6 +13,14 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [entering, setEntering] = useState(false);
+  const [help, setHelp] = useState<"" | "sending" | "sent">("");
+
+  async function forgot() {
+    if (!email) { setError("Enter your email address above first."); return; }
+    setError(""); setHelp("sending");
+    const r = await fetch("/api/auth/forgot", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) }).catch(() => null);
+    if (r && r.ok) setHelp("sent"); else { setHelp(""); setError("Could not send your request. Please try again or contact your administrator."); }
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault(); if (busy) return;
@@ -46,6 +54,9 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
         <input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className="field dark-field mt-1.5" />
         {error && <p role="alert" className="mt-4 border border-crimson bg-crimson/10 p-3 text-sm font-semibold text-red-300">{error}</p>}
         <button type="submit" disabled={busy} className="btn btn-primary mt-6 w-full justify-center disabled:opacity-60">{busy && <Loader2 size={18} className="animate-spin" />}Sign in</button>
+            {scope === "LEARNER" && (help === "sent"
+              ? <p className="mt-4 text-center text-sm text-silver">Request sent. Your administrator will contact you shortly.</p>
+              : <button type="button" onClick={forgot} disabled={help === "sending"} className="mt-4 block w-full text-center text-sm text-silver underline-offset-4 hover:text-white hover:underline disabled:opacity-60">{help === "sending" ? "Sending request" : "Forgot password?"}</button>)}
           </div>
         </div>
       </form>

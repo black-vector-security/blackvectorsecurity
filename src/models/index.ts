@@ -76,7 +76,7 @@ export const ContactInquiry = define("ContactInquiry", {
 }, [[{ createdAt: -1 }]]);
 
 export const CareerInquiry = define("CareerInquiry", {
-  name: String, email: String, phone: String, province: String, interest: String, licenseStatus: String, experience: String, message: String, consent: Boolean,
+  name: String, email: String, phone: String, province: String, interest: String, licenseStatus: String, experience: String, message: String, consent: Boolean, resumeId: String,
   status: { type: String, enum: ["New", "Reviewing", "Contacted", "Closed", "Archived"], default: "New", index: true }, notes: String,
 }, [[{ createdAt: -1 }]]);
 
@@ -90,6 +90,8 @@ export const SiteSettings = define("SiteSettings", { key: { type: String, requir
 export const PageContent = define("PageContent", { page: { type: String, required: true, unique: true }, data: Schema.Types.Mixed });
 export const SEOSettings = define("SEOSettings", { page: { type: String, required: true, unique: true }, title: String, description: String, ogImage: String, noindex: { type: Boolean, default: false } });
 /** Image bytes stored in MongoDB so uploads survive redeploys on read-only/serverless hosts. */
+export const ResumeFile = define("ResumeFile", { originalName: String, mimeType: { type: String, required: true }, size: { type: Number, required: true }, data: { type: Buffer, required: true } });
+
 export const StoredUpload = define("StoredUpload", {
   folder: { type: String, required: true }, filename: { type: String, required: true }, mimeType: { type: String, required: true },
   size: { type: Number, required: true }, data: { type: Buffer, required: true },

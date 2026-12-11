@@ -5,13 +5,14 @@ import type { ZodType } from "zod";
 import type { Model } from "mongoose";
 import { connectDb, DbConfigError } from "@/lib/mongodb";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
-import { notifyAdmin } from "@/lib/email";
+import { notifyAdmin, RECIPIENTS } from "@/lib/email";
+import { ResumeFile } from "@/models";
 
 const MAX_BODY = 20_000;
 const fail = (error: string, status: number, extra: object = {}) => NextResponse.json({ ok: false, error, ...extra }, { status, headers: { "Cache-Control": "no-store" } });
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-export async function handleSubmission(req: Request, opts: { kind: string; schema: ZodType<any>; model: Model<any>; subject: string; dedupe?: (d: any) => string; max?: number }) {
+export async function handleSubmission(req: Request, opts: { kind: string; schema: ZodType<any>; model: Model<any>; subject: string; to?: () => string; dedupe?: (d: any) => string; max?: number }) {
   try {
     const origin = req.headers.get("origin");
     if (origin && new URL(origin).host !== req.headers.get("host")) return fail("Forbidden.", 403);
@@ -41,7 +42,12 @@ export async function handleSubmission(req: Request, opts: { kind: string; schem
       doc.dedupeKey = key;
     }
     const saved = await opts.model.create(doc); // confirm only after persistence
-    const emailStatus = await notifyAdmin(opts.subject, data);
+    let attachments: { filename: string; content: Buffer; contentType: string }[] | undefined;
+    if (typeof data.resumeId === "string") {
+      const rf = (await ResumeFile.findById(data.resumeId).lean()) as { originalName?: string; mimeType: string; data: { buffer?: Uint8Array } & Uint8Array } | null;
+      if (rf) attachments = [{ filename: rf.originalName || "resume", content: Buffer.from((rf.data.buffer ?? rf.data) as Uint8Array), contentType: rf.mimeType }];
+    }
+    const emailStatus = await notifyAdmin(opts.subject, data, (opts.to ?? RECIPIENTS.admin)(), attachments);
     if ("emailStatus" in (opts.model.schema.paths as object)) await opts.model.updateOne({ _id: saved._id }, { emailStatus });
     return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
