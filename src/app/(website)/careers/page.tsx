@@ -20,7 +20,7 @@ export default async function Careers() {
       <Section tone="dark">
         <SectionHead eyebrow="Our standards" title="What we value." />
         <Stagger className="mt-10 grid gap-px bg-white/10 md:grid-cols-3">{[["Discipline", "Structured procedures and consistent performance."], ["Accountability", "Clear supervision, reporting and ownership."], ["Professionalism", "Respectful, calm conduct on every site."]].map(([t, d]) => <StaggerItem key={t} className="bg-obsidian p-8"><h3 className="font-[var(--font-display)] text-xl font-extrabold">{t}</h3><p className="mt-2 text-silver">{d}</p></StaggerItem>)}</Stagger>
-        <p className="mt-8 text-silver">Already part of the team? Access the <Link href="/training" className="font-bold text-white underline">Employee Training portal</Link>.</p>
+        <p className="mt-8 text-silver">Already part of the team? Access the <Link href="/training" className="font-bold text-white underline">Vector Access portal</Link>.</p>
       </Section>
       <Section tone="light" id="openings">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.3fr]">

@@ -4,8 +4,8 @@ import { SITE } from "@/lib/seed-data";
 import { BackToTop } from "./BackToTop";
 
 const COLS = [
-  { h: "Company", l: [["/about", "About Us"], ["/services", "Services"], ["/industries", "Industries"], ["/technology", "Technology"], ["/legal-support", "Legal Support"]] },
-  { h: "Connect", l: [["/locations", "Locations"], ["/careers", "Careers"], ["/contact", "Contact Us"], ["/request-proposal", "Request a Proposal"], ["/training", "Employee Training"]] },
+  { h: "Company", l: [["/about", "About Us"], ["/services", "Services"], ["/industries", "Industries"], ["/technology", "Technology"], ["/security-consulting", "Security Consulting"]] },
+  { h: "Connect", l: [["/locations", "Locations"], ["/careers", "Careers"], ["/contact", "Contact Us"], ["/request-proposal", "Request a Proposal"], ["/training", "Vector Access"]] },
 ];
 
 export function Footer() {

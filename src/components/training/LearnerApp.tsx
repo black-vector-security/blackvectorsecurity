@@ -23,7 +23,7 @@ export function LearnerApp({ name, dashboard, detail }: { name: string; dashboar
     <div className="min-h-dvh bg-obsidian">
       <header className="border-b border-white/10 bg-ink">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <Link href="/training" className="flex items-center gap-3"><Image src="/brand/black-vector-logo.webp" alt="" width={40} height={40} /><span className="font-[var(--font-display)] text-sm font-extrabold tracking-widest">EMPLOYEE TRAINING</span></Link>
+          <Link href="/training" className="flex items-center gap-3"><Image src="/brand/black-vector-logo.webp" alt="" width={40} height={40} /><span className="font-[var(--font-display)] text-sm font-extrabold tracking-widest">BLACK VECTOR</span></Link>
           <div className="flex items-center gap-4 text-sm"><span className="hidden text-silver sm:inline">{name}</span><button onClick={signOut} className="flex min-h-11 items-center gap-2 border border-white/20 px-3 hover:bg-white/10"><LogOut size={16} />Sign out</button></div>
         </div>
       </header>

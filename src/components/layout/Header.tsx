@@ -9,7 +9,7 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 type Item = { title: string; slug: string };
 type Sub = { href: string; label: string };
 const COVERAGE: Sub[] = [{ href: "/locations", label: "Coverage across Canada" }];
-const RESOURCES: Sub[] = [{ href: "/technology", label: "Technology & Innovation" }, { href: "/legal-support", label: "Legal Support Services" }, { href: "/careers", label: "Careers" }, { href: "/training", label: "Employee Training" }];
+const RESOURCES: Sub[] = [{ href: "/technology", label: "Technology & Innovation" }, { href: "/security-consulting", label: "Security Consulting & Risk Advisory" }, { href: "/careers", label: "Careers" }, { href: "/training", label: "Vector Access" }];
 
 export function Header({ industries }: { industries: Item[] }) {
   const path = usePathname();
@@ -71,7 +71,7 @@ export function Header({ industries }: { industries: Item[] }) {
             <Link href="/services" className={cls(active("/services"))} aria-current={active("/services") ? "page" : undefined}>Services</Link>
             {trigger("industries", "Industries", active("/industries"))}
             <div className="relative">{trigger("coverage", "Coverage", active("/locations"))}{dropdown("coverage", COVERAGE)}</div>
-            <div className="relative">{trigger("resources", "Resources", active("/technology") || active("/legal-support") || active("/careers"))}{dropdown("resources", RESOURCES)}</div>
+            <div className="relative">{trigger("resources", "Resources", active("/technology") || active("/security-consulting") || active("/careers"))}{dropdown("resources", RESOURCES)}</div>
             <Link href="/contact" className={cls(active("/contact"))} aria-current={active("/contact") ? "page" : undefined}>Contact</Link>
             <span className="h-9 w-px bg-white/20" aria-hidden />
             <Link href="/request-proposal" className="angled angled-solid angled-btn !min-h-[50px] !px-6 !text-[13px] whitespace-nowrap">Request a Proposal <ArrowRight size={18} /></Link>

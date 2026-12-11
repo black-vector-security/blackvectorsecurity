@@ -35,7 +35,7 @@ export function SectionHead({ eyebrow, title, text, light }: { eyebrow: string; 
   );
 }
 
-export function CtaBand({ title = "Your Security. Our Responsibility.", text = "Tell us about your site and requirements. We will prepare an individual proposal." }: { title?: string; text?: string }) {
+export function CtaBand({ title = "Comprehensive Security Solutions.", text = "Tailored to your risks, aligned with your operations, and designed to protect what matters most." }: { title?: string; text?: string }) {
   return (
     <section className="relative overflow-hidden py-24" style={{ background: "linear-gradient(135deg,#75121e,#101114 70%)" }}>
       <div className="bg-grid absolute inset-0 opacity-60" />

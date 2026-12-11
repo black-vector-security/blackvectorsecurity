@@ -14,7 +14,7 @@ export type Resource = {
 const pub: Field[] = [{ name: "published", label: "Published", type: "bool", table: true }, { name: "order", label: "Display order", type: "number" }];
 const img: Field[] = [{ name: "image", label: "Image", type: "image" }];
 const seo: Field[] = [{ name: "seoTitle", label: "SEO title", type: "text", max: 70 }, { name: "seoDescription", label: "SEO description", type: "textarea", max: 170 }];
-const PUBLIC = ["/", "/about", "/services", "/industries", "/legal-support", "/technology", "/locations", "/careers", "/contact", "/request-proposal"];
+const PUBLIC = ["/", "/about", "/services", "/industries", "/security-consulting", "/technology", "/locations", "/careers", "/contact", "/request-proposal"];
 const PROP_STATUS = ["New", "Contacted", "Under Review", "Proposal Sent", "Won", "Closed", "Archived"];
 const SIMPLE_STATUS = ["New", "Contacted", "Closed", "Archived"];
 

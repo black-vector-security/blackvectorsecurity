@@ -2,7 +2,7 @@
 
 One Next.js (App Router, TypeScript) project: public website, `/admin` CMS and `/training` LMS. MongoDB (Mongoose) for data, Cloudinary for images, optional SMTP for notifications. Deployable on Vercel.
 
-**Exactly 12 page routes:** `/ /about /services /industries /legal-support /technology /locations /careers /contact /request-proposal` (public), `/training` (LMS), `/admin` (CMS). Login is a conditional view inside `/admin` and `/training`. Everything under `/api` is an endpoint, not a page.
+**Exactly 12 page routes:** `/ /about /services /industries /security-consulting /technology /locations /careers /contact /request-proposal` (public), `/training` (LMS), `/admin` (CMS). Login is a conditional view inside `/admin` and `/training`. Everything under `/api` is an endpoint, not a page.
 
 ## Quick start
 
