@@ -15,7 +15,7 @@ export const contactSchema = z.object({
 
 export const careerSchema = z.object({
   name: req(120), email: z.email().max(200), phone: t(40).optional(), province: z.enum(PROVINCES),
-  interest: req(120), licenseStatus: req(80), experience: t(2000).optional(), message: t(2000).optional(), resumeId: z.string().regex(/^[a-f0-9]{24}$/).optional(), consent, website: trap,
+  interest: req(120), licenseStatus: req(80), workStatus: req(80), experience: t(2000).optional(), message: t(2000).optional(), resumeId: z.string().regex(/^[a-f0-9]{24}$/).optional(), consent, website: trap,
 });
 
 export const proposalSchema = z.object({

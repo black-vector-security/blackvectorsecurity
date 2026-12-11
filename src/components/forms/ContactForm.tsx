@@ -40,7 +40,7 @@ export function ContactForm() {
 }
 
 export function CareerForm() {
-  const f = useForm({ name: "", email: "", phone: "", province: "", interest: "", licenseStatus: "", experience: "", message: "", consent: false, website: "" });
+  const f = useForm({ name: "", email: "", phone: "", province: "", interest: "", licenseStatus: "", workStatus: "", experience: "", message: "", consent: false, website: "" });
   const [resume, setResume] = useState<File | null>(null);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); if (f.busy) return;
@@ -75,6 +75,7 @@ export function CareerForm() {
         <Field label="Province" name="province" required error={e.province}><select {...inputProps("province", e.province)} className="field" value={f.v.province} onChange={(x) => f.set("province", x.target.value)}><option value="">Select</option>{PROVINCES.map((p) => <option key={p}>{p}</option>)}</select></Field>
         <Field label="Area of interest" name="interest" required error={e.interest}><select {...inputProps("interest", e.interest)} className="field" value={f.v.interest} onChange={(x) => f.set("interest", x.target.value)}><option value="">Select</option>{["Uniformed security", "Mobile patrol", "Monitoring / dispatch", "Supervision", "Administration", "Other"].map((i) => <option key={i}>{i}</option>)}</select></Field>
         <Field label="Licence status" name="licenseStatus" required error={e.licenseStatus}><select {...inputProps("licenseStatus", e.licenseStatus)} className="field" value={f.v.licenseStatus} onChange={(x) => f.set("licenseStatus", x.target.value)}><option value="">Select</option>{["Currently licensed", "Application in progress", "Not yet licensed"].map((i) => <option key={i}>{i}</option>)}</select></Field>
+        <Field label="Legal status in Canada" name="workStatus" required error={e.workStatus}><select {...inputProps("workStatus", e.workStatus)} className="field" value={f.v.workStatus} onChange={(x) => f.set("workStatus", x.target.value)}><option value="">Select</option>{["Canadian citizen", "Permanent resident", "Open work permit", "Employer-specific work permit", "Study permit with work authorization", "Protected person / refugee", "Other (we will discuss)"].map((o) => <option key={o}>{o}</option>)}</select></Field>
       </div>
       <Field label="Relevant experience" name="experience" error={e.experience}><textarea {...inputProps("experience", e.experience)} rows={3} maxLength={2000} className="field" value={f.v.experience} onChange={(x) => f.set("experience", x.target.value)} /></Field>
       <Field label="Message" name="message" error={e.message}><textarea {...inputProps("message", e.message)} rows={3} maxLength={2000} className="field" value={f.v.message} onChange={(x) => f.set("message", x.target.value)} /></Field>

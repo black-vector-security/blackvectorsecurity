@@ -76,7 +76,7 @@ export const ContactInquiry = define("ContactInquiry", {
 }, [[{ createdAt: -1 }]]);
 
 export const CareerInquiry = define("CareerInquiry", {
-  name: String, email: String, phone: String, province: String, interest: String, licenseStatus: String, experience: String, message: String, consent: Boolean, resumeId: String,
+  name: String, email: String, phone: String, province: String, interest: String, licenseStatus: String, workStatus: String, experience: String, message: String, consent: Boolean, resumeId: String,
   status: { type: String, enum: ["New", "Reviewing", "Contacted", "Closed", "Archived"], default: "New", index: true }, notes: String,
 }, [[{ createdAt: -1 }]]);
 
