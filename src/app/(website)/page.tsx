@@ -51,7 +51,7 @@ export default async function Home() {
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <MaskReveal className="relative"><Parallax amount={30}><Visual label="Professional personnel" tone={1} position="center 15%" className="aspect-[14/11] w-full" /></Parallax></MaskReveal>
           <div>
-            <SectionHead eyebrow="About Black Vector" title="Security Built on Discipline. Driven by Precision." text="A federally incorporated Canadian security company delivering professional, intelligence-driven and client-focused solutions across commercial, retail, industrial, residential, institutional and government sectors." />
+            <SectionHead eyebrow="About Black Vector" title="Security Built on Discipline. Driven by Precision." text="A Canadian security company delivering professional, intelligence-driven and client-focused solutions across commercial, retail, industrial, residential, institutional and government sectors." />
             <Stagger className="mt-8 grid gap-4 sm:grid-cols-3">
               {[["Precision", "Disciplined operations"], ["Protection", "People, assets, environments"], ["Power", "Capability and reliability"]].map(([t, d]) => (
                 <StaggerItem key={t} className="border-t-2 border-crimson pt-3"><p className="font-[var(--font-display)] text-xl font-extrabold">{t}</p><p className="text-sm text-silver">{d}</p></StaggerItem>
