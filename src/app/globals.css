@@ -99,5 +99,5 @@ img, video, svg { max-width: 100%; }
 /* Sign-in logo: slow 3D twirl around the vertical axis (Vector Access). */
 @keyframes logo-twirl { from { transform: perspective(500px) rotateY(0deg); } to { transform: perspective(500px) rotateY(360deg); } }
 @media (prefers-reduced-motion: no-preference) {
-  .logo-twirl { animation: logo-twirl 1.3s ease-in-out infinite; will-change: transform; }
+  .logo-twirl { animation: logo-twirl 2s ease-in-out infinite; will-change: transform; }
 }

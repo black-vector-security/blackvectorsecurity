@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 
-const SPIN_MS = 3900; // 3 turns at 1.3s each
+const SPIN_MS = 6000; // 3 turns at 2s each, starting once sign-in succeeds
 
 export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; title: string; note?: string }) {
   const router = useRouter();
@@ -13,12 +13,10 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [entering, setEntering] = useState(false);
-  const [spinning, setSpinning] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault(); if (busy) return;
-    setBusy(true); setError(""); setSpinning(true);
-    const started = Date.now();
+    setBusy(true); setError("");
     try {
       const r = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password, scope }) });
       const j = await r.json().catch(() => ({}));
@@ -26,18 +24,18 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
         // Learner portal: let the logo complete three full twirls before entering.
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (scope === "LEARNER" && !reduce) setEntering(true);
-        if (scope === "LEARNER" && !reduce) await new Promise((res) => setTimeout(res, Math.max(0, SPIN_MS - (Date.now() - started))));
+        if (scope === "LEARNER" && !reduce) await new Promise((res) => setTimeout(res, SPIN_MS));
         router.refresh(); return;
       }
       setError(j.error || "Sign-in failed.");
     } catch { setError("Network error. Please try again."); }
-    setBusy(false); setSpinning(false);
+    setBusy(false);
   }
   return (
     <div className={`relative grid min-h-dvh place-items-center px-6 ${scope === "LEARNER" ? "bg-ink bg-cover bg-center" : "bg-metal"}`} style={scope === "LEARNER" ? { backgroundImage: "url(/images/site/vector-access-map.webp)" } : undefined}>
       {scope !== "LEARNER" && <div className="bg-grid absolute inset-0" />}
       <form onSubmit={submit} className={`relative w-full max-w-md border p-8 transition-all duration-700 ${entering ? "pointer-events-none border-transparent bg-transparent backdrop-blur-0" : "border-white/15 bg-obsidian/90 backdrop-blur"}`} aria-label={title} aria-busy={entering}>
-        <Image src="/brand/black-vector-logo.webp" alt="Black Vector Security" width={72} height={72} className={`mx-auto transition-[scale] duration-[1200ms] ease-in-out ${entering ? "scale-[2.6]" : ""} ${spinning && scope === "LEARNER" ? "logo-twirl" : ""}`} />
+        <Image src="/brand/black-vector-logo.webp" alt="Black Vector Security" width={640} height={640} sizes="640px" quality={95} priority className={`mx-auto h-20 w-20 transition-[scale] duration-[1200ms] ease-in-out ${entering ? "scale-[3.4]" : ""} ${entering ? "logo-twirl" : ""}`} />
         <div className={`grid transition-[grid-template-rows,opacity] duration-700 ${entering ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"}`}>
           <div className="overflow-hidden">
         <h1 className="mt-4 text-center font-[var(--font-display)] text-2xl font-extrabold">{title}</h1>
