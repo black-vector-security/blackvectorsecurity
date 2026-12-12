@@ -6,8 +6,8 @@ import { Loader2 } from "lucide-react";
 import { Medallion } from "@/components/ui/Medallion";
 
 const SPIN_MS = 6000; // 3 turns at 2s each, starting once sign-in succeeds; the logo ends facing forward
-const HOLD_MS = 350;   // brief pause facing forward
-const FADE_MS = 700;   // fade out before the dashboard fades in
+const HOLD_MS = 250;   // brief pause facing forward
+const FADE_MS = 500;   // fade out before the dashboard fades in
 
 export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; title: string; note?: string }) {
   const router = useRouter();
@@ -35,7 +35,7 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
       if (r.ok) {
         // Learner portal: let the logo complete three full twirls before entering.
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (scope === "LEARNER" && !reduce) setEntering(true);
+        if (scope === "LEARNER" && !reduce) { setEntering(true); fetch("/training", { cache: "no-store" }).catch(() => null); } // warm the portal while the logo turns
         if (scope === "LEARNER" && !reduce) { await new Promise((res) => setTimeout(res, SPIN_MS + HOLD_MS)); setLeaving(true); await new Promise((res) => setTimeout(res, FADE_MS)); }
         router.refresh(); return;
       }
