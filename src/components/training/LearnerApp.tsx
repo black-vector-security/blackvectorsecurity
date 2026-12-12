@@ -39,7 +39,7 @@ function Dashboard({ d }: { d: Dash }) {
   const groups = [["In progress", d.courses.filter((c) => c.status === "in-progress")], ["Assigned", d.courses.filter((c) => c.status === "assigned")], ["Completed (training history)", d.courses.filter((c) => c.status === "completed")]] as const;
   return (
     <>
-      <h1 className="h-section !text-4xl">Learning &amp; Development</h1>
+      <h1 className="h-section whitespace-nowrap !text-[clamp(1.35rem,6.4vw,2.25rem)]">Learning &amp; Development</h1>
       {d.announcements.length > 0 && <section aria-label="Announcements" className="mt-6 space-y-3">{d.announcements.map((a) => <div key={a.id} className="border-l-2 border-crimson bg-panel p-4"><p className="font-bold">{a.title}</p>{a.body && <p className="mt-1 text-sm text-silver">{a.body}</p>}</div>)}</section>}
       {d.courses.length === 0 && <p role="status" className="mt-10 border border-white/10 p-8 text-center text-silver">No courses have been assigned to you yet.</p>}
       {groups.map(([h, list]) => list.length > 0 && (
