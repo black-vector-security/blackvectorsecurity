@@ -24,7 +24,7 @@ export function LearnerApp({ name, dashboard, detail }: { name: string; dashboar
     <Protected idleMinutes={30}><div className="portal-fade min-h-dvh bg-obsidian">
       <header className="border-b border-white/10 bg-ink">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <Link href="/training" className="flex items-center gap-3"><Image src="/brand/black-vector-logo.webp" alt="" width={40} height={40} /><span className="font-[var(--font-display)] text-sm font-extrabold tracking-widest">LEARNING &amp; DEVELOPMENT</span></Link>
+          <Link href="/training" className="flex items-center gap-3"><Image src="/brand/black-vector-logo.webp" alt="" width={40} height={40} /><span className="font-[var(--font-display)] text-sm font-extrabold tracking-widest">BLACK VECTOR</span></Link>
           <div className="flex items-center gap-4 text-sm"><span className="hidden text-silver sm:inline">{name}</span><button onClick={signOut} className="flex min-h-11 items-center gap-2 border border-white/20 px-3 hover:bg-white/10"><LogOut size={16} />Sign out</button></div>
         </div>
       </header>
@@ -39,7 +39,7 @@ function Dashboard({ d }: { d: Dash }) {
   const groups = [["In progress", d.courses.filter((c) => c.status === "in-progress")], ["Assigned", d.courses.filter((c) => c.status === "assigned")], ["Completed (training history)", d.courses.filter((c) => c.status === "completed")]] as const;
   return (
     <>
-      <h1 className="h-section !text-4xl">My training</h1>
+      <h1 className="h-section !text-4xl">Learning &amp; Development</h1>
       {d.announcements.length > 0 && <section aria-label="Announcements" className="mt-6 space-y-3">{d.announcements.map((a) => <div key={a.id} className="border-l-2 border-crimson bg-panel p-4"><p className="font-bold">{a.title}</p>{a.body && <p className="mt-1 text-sm text-silver">{a.body}</p>}</div>)}</section>}
       {d.courses.length === 0 && <p role="status" className="mt-10 border border-white/10 p-8 text-center text-silver">No courses have been assigned to you yet.</p>}
       {groups.map(([h, list]) => list.length > 0 && (

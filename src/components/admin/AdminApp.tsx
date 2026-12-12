@@ -37,15 +37,16 @@ export function AdminApp({ name, module, role, auditAccess }: { name: string; mo
   );
   return (
     <Protected idleMinutes={20}><div className="min-h-dvh bg-obsidian lg:grid lg:grid-cols-[260px_1fr]">
-      <aside className="hidden border-r border-white/10 bg-ink lg:block"><div className="sticky top-0 max-h-dvh overflow-y-auto"><div className="flex items-center gap-3 border-b border-white/10 p-4"><Image src="/brand/black-vector-logo.webp" alt="" width={40} height={40} /><span className="text-sm font-extrabold tracking-widest">{role === "RECRUITER" ? "RECRUITMENT" : "ADMINISTRATION"}</span></div>{nav}</div></aside>
+      <aside className="hidden border-r border-white/10 bg-ink lg:block"><div className="sticky top-0 max-h-dvh overflow-y-auto"><div className="flex items-center gap-3 border-b border-white/10 p-4"><Image src="/brand/black-vector-logo.webp" alt="" width={40} height={40} /><span className="text-sm font-extrabold tracking-widest">BLACK VECTOR</span></div>{nav}</div></aside>
       <div className="min-w-0">
         <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-white/10 bg-ink px-4 sm:px-6">
           <button className="grid h-11 w-11 place-items-center border border-white/20 lg:hidden" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu /></button>
           <span className="hidden text-sm text-silver lg:block">Signed in as {name}{role === "RECRUITER" ? " (Recruiter)" : ""}</span>
           <button onClick={signOut} className="flex min-h-11 items-center gap-2 border border-white/20 px-3 text-sm hover:bg-white/10"><LogOut size={16} />Sign out</button>
         </header>
-        {open && <div role="dialog" aria-modal="true" aria-label="Admin menu" className="fixed inset-0 z-50 flex lg:hidden"><div className="w-72 max-w-[85vw] overflow-y-auto bg-ink"><div className="flex items-center justify-between border-b border-white/10 p-4"><span className="font-extrabold tracking-widest">{role === "RECRUITER" ? "RECRUITMENT" : "ADMINISTRATION"}</span><button aria-label="Close menu" onClick={() => setOpen(false)}><X /></button></div>{nav}</div><button aria-label="Close menu" className="flex-1 bg-black/70" onClick={() => setOpen(false)} /></div>}
+        {open && <div role="dialog" aria-modal="true" aria-label="Admin menu" className="fixed inset-0 z-50 flex lg:hidden"><div className="w-72 max-w-[85vw] overflow-y-auto bg-ink"><div className="flex items-center justify-between border-b border-white/10 p-4"><span className="font-extrabold tracking-widest">BLACK VECTOR</span><button aria-label="Close menu" onClick={() => setOpen(false)}><X /></button></div>{nav}</div><button aria-label="Close menu" className="flex-1 bg-black/70" onClick={() => setOpen(false)} /></div>}
         <main className="p-4 sm:p-8">
+          <p className="eyebrow mb-4">{role === "RECRUITER" ? "Recruitment" : "Administration"}</p>
           {!allowed(module) ? <p className="text-silver">You do not have access to this section.</p> : module === "overview" ? <Overview /> : module === "media" ? <MediaLibrary /> : module === "users" ? <UsersPanel canGrantAudit={auditAccess} /> : module === "activity" ? <ActivityPanel /> : module === "account" ? <AccountPanel name={name} /> : module === "progress" ? <ProgressPanel /> : res ? <ResourceManager key={res.key} r={res} /> : <p>Unknown module.</p>}
         </main>
       </div>
