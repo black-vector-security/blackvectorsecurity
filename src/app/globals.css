@@ -118,13 +118,13 @@ img, video, svg { max-width: 100%; }
 .medal-edge {
   position: absolute; border-radius: 9999px; margin: calc(0.3px * var(--k, 1));
   background:
-    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.16) 0deg 1.5deg, rgba(0, 0, 0, 0.28) 1.5deg 3deg),
-    conic-gradient(from 20deg, #61656e, #c8ccd3, #4b4f57, #e6e8ec, #3f434b, #b9bdc5, #5a5e66, #d4d7dc, #61656e);
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.06) 0deg 0.8deg, rgba(0, 0, 0, 0.3) 0.8deg 1.6deg),
+    conic-gradient(from 20deg, #2c2f35, #4a4e56, #25282d, #575b63, #202328, #484c54, #2a2d33, #50545c, #2c2f35);
 }
 .medal-face { position: absolute; inset: 0; backface-visibility: hidden; transform-style: preserve-3d; }
-.medal-bevel { position: absolute; border-radius: 9999px; pointer-events: none; box-shadow: inset 0 0 0 calc(1px * var(--k, 1)) rgba(255, 255, 255, 0.3), inset 0 0 calc(3px * var(--k, 1)) calc(1px * var(--k, 1)) rgba(0, 0, 0, 0.65), inset 0 calc(2px * var(--k, 1)) calc(3px * var(--k, 1)) rgba(255, 255, 255, 0.22); transform: translateZ(calc(1.5px * var(--k, 1))); }
+.medal-bevel { position: absolute; border-radius: 9999px; pointer-events: none; box-shadow: inset 0 0 0 calc(1px * var(--k, 1)) rgba(255, 255, 255, 0.16), inset 0 0 calc(3px * var(--k, 1)) calc(1px * var(--k, 1)) rgba(0, 0, 0, 0.65), inset 0 calc(2px * var(--k, 1)) calc(3px * var(--k, 1)) rgba(255, 255, 255, 0.12); transform: translateZ(calc(1.5px * var(--k, 1))); }
 .medal-sheen, .medal-shade { position: absolute; border-radius: 9999px; pointer-events: none; transform: translateZ(calc(1.6px * var(--k, 1))); }
-.medal-sheen { background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.5) 48%, rgba(255, 255, 255, 0.08) 56%, transparent 68%); background-size: 260% 100%; mix-blend-mode: soft-light; }
+.medal-sheen { background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.28) 48%, rgba(255, 255, 255, 0.04) 56%, transparent 68%); background-size: 260% 100%; mix-blend-mode: soft-light; }
 .medal-shade { background: radial-gradient(circle at 35% 30%, transparent 30%, #000 120%); opacity: 0; }
 .medal-ground { position: absolute; left: 14%; right: 14%; bottom: -16%; height: 8%; border-radius: 9999px; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent); }
 @keyframes medal-spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
@@ -132,10 +132,14 @@ img, video, svg { max-width: 100%; }
 @keyframes medal-shade { 0%, 50%, 100% { opacity: 0; } 25%, 75% { opacity: 0.55; } }
 @keyframes medal-ground { 0%, 50%, 100% { transform: scaleX(1); opacity: 1; } 25%, 75% { transform: scaleX(0.25); opacity: 0.6; } }
 @media (prefers-reduced-motion: no-preference) {
-  .medal-spin { animation: medal-spin 2s ease-in-out infinite; will-change: transform; }
-  .medal-sheen { animation: medal-sheen 2s ease-in-out infinite; }
-  .medal-shade { animation: medal-shade 2s ease-in-out infinite; }
-  .medal-ground { animation: medal-ground 2s ease-in-out infinite; }
+  .medal-spin { animation: medal-spin 2s ease-in-out 3 forwards; will-change: transform; }
+  .medal-sheen { animation: medal-sheen 2s ease-in-out 3 forwards; }
+  .medal-shade { animation: medal-shade 2s ease-in-out 3 forwards; }
+  .medal-ground { animation: medal-ground 2s ease-in-out 3 forwards; }
 }
 @keyframes medal-grow { from { transform: scale(0.294); } to { transform: scale(1); } }
 .medal-grow { animation: medal-grow 1.2s ease-in-out both; transform-origin: center; }
+
+/* Dashboard eases in after the sign-in animation fades out. */
+@keyframes portal-fade { from { opacity: 0; } to { opacity: 1; } }
+.portal-fade { animation: portal-fade 0.8s ease-in-out both; }

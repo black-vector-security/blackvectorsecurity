@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { Medallion } from "@/components/ui/Medallion";
 
-const SPIN_MS = 6000; // 3 turns at 2s each, starting once sign-in succeeds
+const SPIN_MS = 6000; // 3 turns at 2s each, starting once sign-in succeeds; the logo ends facing forward
+const HOLD_MS = 350;   // brief pause facing forward
+const FADE_MS = 700;   // fade out before the dashboard fades in
 
 export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; title: string; note?: string }) {
   const router = useRouter();
@@ -14,6 +16,7 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [entering, setEntering] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [help, setHelp] = useState<"" | "sending" | "sent">("");
 
   async function forgot() {
@@ -33,7 +36,7 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
         // Learner portal: let the logo complete three full twirls before entering.
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (scope === "LEARNER" && !reduce) setEntering(true);
-        if (scope === "LEARNER" && !reduce) await new Promise((res) => setTimeout(res, SPIN_MS));
+        if (scope === "LEARNER" && !reduce) { await new Promise((res) => setTimeout(res, SPIN_MS + HOLD_MS)); setLeaving(true); await new Promise((res) => setTimeout(res, FADE_MS)); }
         router.refresh(); return;
       }
       setError(j.error || "Sign-in failed.");
@@ -41,7 +44,7 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
     setBusy(false);
   }
   return (
-    <div className={`relative grid min-h-dvh place-items-center px-6 ${scope === "LEARNER" ? "bg-ink bg-cover bg-center" : "bg-metal"}`} style={scope === "LEARNER" ? { backgroundImage: "url(/images/site/vector-access-map.webp)" } : undefined}>
+    <div className={`relative grid min-h-dvh place-items-center px-6 transition-opacity ease-in-out ${leaving ? "opacity-0" : "opacity-100"} ${scope === "LEARNER" ? "bg-ink bg-cover bg-center" : "bg-metal"}`} style={scope === "LEARNER" ? { backgroundImage: "url(/images/site/vector-access-map.webp)" } : undefined}>
       {scope !== "LEARNER" && <div className="bg-grid absolute inset-0" />}
       <form onSubmit={submit} className={`relative w-full max-w-md border p-8 transition-all duration-700 ${entering ? "pointer-events-none border-transparent bg-transparent backdrop-blur-0" : "border-white/15 bg-obsidian/90 backdrop-blur"}`} aria-label={title} aria-busy={entering}>
         <div className="relative mx-auto h-20 w-20">

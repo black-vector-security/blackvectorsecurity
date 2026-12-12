@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 const LAYERS = 26;            // slices that build the metal edge
-const THICKNESS = 0.1125;     // edge thickness as a share of the logo width (about 9px at 80px)
+const THICKNESS = 0.08;       // edge thickness as a share of the logo width (about 6.4px at 80px): slim, like an insignia
 const DISC = "11.5%";         // the badge disc occupies the middle ~77% of the logo image
 
 /**
