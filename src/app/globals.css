@@ -132,10 +132,10 @@ img, video, svg { max-width: 100%; }
 @keyframes medal-shade { 0%, 50%, 100% { opacity: 0; } 25%, 75% { opacity: 0.55; } }
 @keyframes medal-ground { 0%, 50%, 100% { transform: scaleX(1); opacity: 1; } 25%, 75% { transform: scaleX(0.25); opacity: 0.6; } }
 @media (prefers-reduced-motion: no-preference) {
-  .medal-spin { animation: medal-spin 2s ease-in-out 3 forwards; will-change: transform; }
-  .medal-sheen { animation: medal-sheen 2s ease-in-out 3 forwards; }
-  .medal-shade { animation: medal-shade 2s ease-in-out 3 forwards; }
-  .medal-ground { animation: medal-ground 2s ease-in-out 3 forwards; }
+  .medal-spin { animation: medal-spin 2s ease-in-out infinite; will-change: transform; }
+  .medal-sheen { animation: medal-sheen 2s ease-in-out infinite; }
+  .medal-shade { animation: medal-shade 2s ease-in-out infinite; }
+  .medal-ground { animation: medal-ground 2s ease-in-out infinite; }
 }
 @keyframes medal-grow { from { transform: scale(0.294); } to { transform: scale(1); } }
 .medal-grow { animation: medal-grow 1.2s ease-in-out both; transform-origin: center; }

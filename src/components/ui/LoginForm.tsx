@@ -1,13 +1,14 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { Medallion } from "@/components/ui/Medallion";
 
-const SPIN_MS = 6000; // 3 turns at 2s each, starting once sign-in succeeds; the logo ends facing forward
-const HOLD_MS = 250;   // brief pause facing forward
-const FADE_MS = 500;   // fade out before the dashboard fades in
+const TURN_MS = 2000; // one turn of the medallion
+const HOLD_MS = 250;  // brief pause facing forward
+const FADE_MS = 500;  // fade out before the dashboard fades in
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; title: string; note?: string }) {
   const router = useRouter();
@@ -17,6 +18,7 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
   const [error, setError] = useState("");
   const [entering, setEntering] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const medalRef = useRef<HTMLDivElement>(null);
   const [help, setHelp] = useState<"" | "sending" | "sent">("");
 
   async function forgot() {
@@ -26,22 +28,36 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
     if (r && r.ok) setHelp("sent"); else { setHelp(""); setError("Could not send your request. Please try again or contact your administrator."); }
   }
 
+  /** Lets the current turn finish so the medallion stops facing forward. */
+  async function settleFacingForward() {
+    const anims = medalRef.current?.getAnimations({ subtree: true }).filter((x) => (x as CSSAnimation).animationName?.startsWith("medal-")) ?? [];
+    const spin = anims.find((x) => (x as CSSAnimation).animationName === "medal-spin");
+    if (spin) { const t = Number(spin.currentTime ?? 0); await sleep(TURN_MS - (t % TURN_MS)); }
+    anims.forEach((x) => x.pause());
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault(); if (busy) return;
     setBusy(true); setError("");
+    // Vector Access: the medallion starts turning the moment Sign in is pressed and keeps turning for the real loading time.
+    const animate = scope === "LEARNER" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (animate) setEntering(true);
     try {
       const r = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password, scope }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok) {
-        // Learner portal: let the logo complete three full twirls before entering.
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (scope === "LEARNER" && !reduce) { setEntering(true); fetch("/training", { cache: "no-store" }).catch(() => null); } // warm the portal while the logo turns
-        if (scope === "LEARNER" && !reduce) { await new Promise((res) => setTimeout(res, SPIN_MS + HOLD_MS)); setLeaving(true); await new Promise((res) => setTimeout(res, FADE_MS)); }
-        router.refresh(); return;
+        if (animate) {
+          await Promise.race([fetch("/training", { cache: "no-store" }).catch(() => null), sleep(15000)]); // the portal is loaded while the logo turns
+          await settleFacingForward(); await sleep(HOLD_MS);
+          setLeaving(true);
+          router.refresh(); // the dashboard fades in as soon as it is ready
+          await sleep(FADE_MS);
+        } else router.refresh();
+        return;
       }
       setError(j.error || "Sign-in failed.");
     } catch { setError("Network error. Please try again."); }
-    setBusy(false);
+    setEntering(false); setLeaving(false); setBusy(false);
   }
   return (
     <div className={`relative grid min-h-dvh place-items-center px-6 transition-opacity ease-in-out ${leaving ? "opacity-0" : "opacity-100"} ${scope === "LEARNER" ? "bg-ink bg-cover bg-center" : "bg-metal"}`} style={scope === "LEARNER" ? { backgroundImage: "url(/images/site/vector-access-map.webp)" } : undefined}>
@@ -49,7 +65,7 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
       <form onSubmit={submit} className={`relative w-full max-w-md border p-8 transition-all duration-700 ${entering ? "pointer-events-none border-transparent bg-transparent backdrop-blur-0" : "border-white/15 bg-obsidian/90 backdrop-blur"}`} aria-label={title} aria-busy={entering}>
         <div className="relative mx-auto h-20 w-20">
           {entering
-            ? <div className="medal-grow absolute left-1/2 top-1/2 -ml-[136px] -mt-[136px] h-[272px] w-[272px]"><Medallion size={272} /></div>
+            ? <div ref={medalRef} className="medal-grow absolute left-1/2 top-1/2 -ml-[136px] -mt-[136px] h-[272px] w-[272px]"><Medallion size={272} /></div>
             : <Image src="/brand/black-vector-logo.webp" alt="Black Vector Security" width={640} height={640} sizes="640px" quality={95} priority className="h-full w-full" />}
         </div>
         <div className={`grid transition-[grid-template-rows,opacity] duration-700 ${entering ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"}`}>
