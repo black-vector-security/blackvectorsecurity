@@ -17,7 +17,7 @@ describe("form validation", () => {
     expect(contactSchema.safeParse({ name: "x", email: "a@b.co", inquiryType: "General inquiry", message: "y".repeat(3001), consent: true }).success).toBe(false);
   });
   it("career form requires province and consent", () => {
-    const ok = { name: "A", email: "a@b.co", province: "Alberta", interest: "Mobile patrol", licenseStatus: "Currently licensed", consent: true };
+    const ok = { name: "A", email: "a@b.co", province: "Alberta", interest: "Mobile patrol", licenseStatus: "Currently licensed", workStatus: "Permanent resident", consent: true };
     expect(careerSchema.safeParse(ok).success).toBe(true);
     expect(careerSchema.safeParse({ ...ok, consent: false }).success).toBe(false);
   });

@@ -27,7 +27,7 @@ For each record you can:
 A Recruiter account sees only Career Inquiries. It can read applications, update their status and download resumes. It cannot see client inquiries or other sections.
 
 ## Users and roles
-Account > **Users & Roles**: create accounts (Learner, Recruiter, Admin), change roles, disable or re-enable accounts, reset passwords. Changing a role, disabling an account or resetting a password signs that person out immediately.
+Account > **Users & Roles**: create accounts (Learner, Recruiter, Admin), change roles, disable or re-enable accounts, reset passwords. Leave the password blank when creating an account and the person receives a one-time link by email to choose their own. **Email link** sends a one-time reset link to an existing user, for example after a password-help request. Changing a role, disabling an account or resetting a password signs that person out immediately.
 
 ## Training
 - **Courses, Lessons, Quizzes, Assignments** are under the Training group.

@@ -2,7 +2,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { adminHandler } from "@/lib/admin-api";
+import { randomBytes } from "node:crypto";
 import { hashPassword, validatePasswordStrength } from "@/lib/auth";
+import { sendSetPasswordLink } from "@/lib/invite";
 import { logEvent } from "@/lib/audit";
 import { isObjectId } from "@/lib/validation";
 import { User } from "@/models";
@@ -20,19 +22,23 @@ export const GET = (req: Request) =>
 
 export const POST = (req: Request) =>
   adminHandler(req, async (s) => {
-    const p = z.object({ name: z.string().trim().min(1).max(120), email: z.email().max(200), role: ROLES, password: pw }).safeParse(await req.json().catch(() => null));
+    const p = z.object({ name: z.string().trim().min(1).max(120), email: z.email().max(200), role: ROLES, password: pw.optional() }).safeParse(await req.json().catch(() => null));
     if (!p.success) return out({ error: p.error.issues[0].message }, 422);
     try {
-      const u = await User.create({ ...p.data, email: p.data.email.toLowerCase(), passwordHash: await hashPassword(p.data.password) });
-      await logEvent({ action: "user.create", actor: s.id, actorEmail: s.email, actorRole: s.role, target: "users", targetId: String(u._id), detail: `${p.data.email.toLowerCase()} as ${p.data.role}` });
-      return out({ ok: true, id: String(u._id) }, 201);
+      // No password given: the account gets an unusable random one and the person receives a one-time link to choose their own.
+      const invite = !p.data.password;
+      const u = await User.create({ name: p.data.name, role: p.data.role, email: p.data.email.toLowerCase(), passwordHash: await hashPassword(p.data.password ?? `${randomBytes(24).toString("base64url")}Aa1`) });
+      await logEvent({ action: "user.create", actor: s.id, actorEmail: s.email, actorRole: s.role, target: "users", targetId: String(u._id), detail: `${p.data.email.toLowerCase()} as ${p.data.role}${invite ? ", invitation link" : ""}` });
+      const emailStatus = invite ? await sendSetPasswordLink(u as any, "invite") : undefined;
+      if (invite) await logEvent({ action: "user.invite-sent", actor: s.id, actorEmail: s.email, actorRole: s.role, target: "users", targetId: String(u._id), outcome: emailStatus === "sent" ? "success" : "failure", detail: emailStatus });
+      return out({ ok: true, id: String(u._id), emailStatus }, 201);
     } catch (e: any) { return e?.code === 11000 ? out({ error: "That email is already registered." }, 409) : Promise.reject(e); }
   });
 
 /** Disable/enable, rename, change role, grant or revoke Activity Log access, or reset a password. Security-relevant changes revoke existing sessions. */
 export const PATCH = (req: Request) =>
   adminHandler(req, async (s) => {
-    const p = z.object({ id: z.string(), disabled: z.boolean().optional(), password: pw.optional(), name: z.string().trim().min(1).max(120).optional(), role: ROLES.optional(), auditAccess: z.boolean().optional() }).safeParse(await req.json().catch(() => null));
+    const p = z.object({ id: z.string(), disabled: z.boolean().optional(), password: pw.optional(), name: z.string().trim().min(1).max(120).optional(), role: ROLES.optional(), auditAccess: z.boolean().optional(), sendLink: z.boolean().optional() }).safeParse(await req.json().catch(() => null));
     if (!p.success || !isObjectId(p.data.id)) return out({ error: p.success ? "Invalid id." : p.error.issues[0].message }, 422);
     const target = await User.findById(p.data.id).lean() as any;
     if (!target) return out({ error: "Not found." }, 404);
@@ -42,6 +48,12 @@ export const PATCH = (req: Request) =>
     if (demotes && target.role === "ADMIN" && (await User.countDocuments({ role: "ADMIN", disabled: false })) <= 1) return out({ error: "Cannot remove or disable the last active admin." }, 400);
     if (p.data.auditAccess !== undefined && !s.auditAccess) return out({ error: "Only administrators with Activity Log access can grant or revoke it." }, 403);
     if (p.data.auditAccess && (p.data.role ?? target.role) !== "ADMIN") return out({ error: "Activity Log access can only be given to administrators." }, 400);
+    if (p.data.sendLink) {
+      if (target.disabled) return out({ error: "This account is disabled." }, 400);
+      const emailStatus = await sendSetPasswordLink(target, "reset");
+      await logEvent({ action: "user.reset-link-sent", actor: s.id, actorEmail: s.email, actorRole: s.role, target: "users", targetId: p.data.id, outcome: emailStatus === "sent" ? "success" : "failure", detail: `${target.email}: ${emailStatus}` });
+      return out({ ok: true, emailStatus });
+    }
     const set: any = {};
     if (p.data.name) set.name = p.data.name;
     if (p.data.disabled !== undefined) set.disabled = p.data.disabled;

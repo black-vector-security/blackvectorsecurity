@@ -148,4 +148,7 @@ activitySchema.pre("save", function () { if (!this.isNew) throw new Error("Activ
 export const ActivityLog: AnyModel = (mongoose.models.ActivityLog as AnyModel) || (mongoose.model("ActivityLog", activitySchema) as unknown as AnyModel);
 export const Counter = define("Counter", { name: { type: String, required: true, unique: true }, seq: { type: Number, default: 0 } });
 
+/** One-time set-password links. Only a SHA-256 hash of the token is stored; rows expire automatically. */
+export const PasswordToken = define("PasswordToken", { user: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true }, tokenHash: { type: String, required: true, unique: true }, purpose: { type: String, enum: ["invite", "reset"], required: true }, expiresAt: { type: Date, required: true, index: { expires: 0 } } });
+
 export const RateLimit = define("RateLimit", { key: { type: String, required: true, unique: true }, count: { type: Number, default: 0 }, expiresAt: { type: Date, required: true, index: { expires: 0 } } });

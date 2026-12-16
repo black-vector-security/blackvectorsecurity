@@ -81,3 +81,7 @@ Admin images are uploaded via `POST /api/upload` (admin-only, folders `products|
 - **Copy/print controls**: displayed records in the admin and learner portals block selection, copy, right-click, print and save shortcuts. This deters casual copying; it cannot stop screenshots.
 - **Exports/downloads**: ADMIN only (recruiters may download resumes); every export and download is logged.
 - **Encryption**: TLS in transit (HSTS enabled); MongoDB Atlas encrypts data at rest; resumes are additionally encrypted with AES-256-GCM before storage (`DATA_ENCRYPTION_KEY`, or derived from `AUTH_SECRET`). Keep the key backed up: encrypted resumes cannot be read without it.
+
+## Email
+
+Sent through Microsoft Graph (app-only OAuth) as two shared mailboxes: `noreply@` (applicant confirmations, staff invitations and one-time password links, internal notifications) and `clientservices@` (anything addressed to a client). The app is restricted to those two mailboxes in Exchange Online; see `docs/M365-MAIL-SETUP.md`. SMTP (`SMTP_*`) remains as a fallback. Resume emails contain a link that opens in the admin area (sign-in required); resumes are never attached. New users receive a one-time link (`/set-password`, 72 hours; reset links 2 hours) and no password is ever emailed.

@@ -5,15 +5,13 @@ import type { ZodType } from "zod";
 import type { Model } from "mongoose";
 import { connectDb, DbConfigError } from "@/lib/mongodb";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
-import { notifyAdmin, RECIPIENTS } from "@/lib/email";
-import { ResumeFile } from "@/models";
-import { decryptBuffer } from "@/lib/crypto";
+import { notifyAdmin, RECIPIENTS, messageHtml, sendEmail } from "@/lib/email";
 
 const MAX_BODY = 20_000;
 const fail = (error: string, status: number, extra: object = {}) => NextResponse.json({ ok: false, error, ...extra }, { status, headers: { "Cache-Control": "no-store" } });
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-export async function handleSubmission(req: Request, opts: { kind: string; schema: ZodType<any>; model: Model<any>; subject: string; to?: () => string; extra?: (d: any) => Record<string, unknown>; dedupe?: (d: any) => string; max?: number }) {
+export async function handleSubmission(req: Request, opts: { kind: string; schema: ZodType<any>; model: Model<any>; subject: string; to?: () => string; extra?: (d: any) => Record<string, unknown>; ack?: (d: any) => { to: string; subject: string; greeting: string; lines: string[] }; dedupe?: (d: any) => string; max?: number }) {
   try {
     const origin = req.headers.get("origin");
     if (origin && new URL(origin).host !== req.headers.get("host")) return fail("Forbidden.", 403);
@@ -43,12 +41,11 @@ export async function handleSubmission(req: Request, opts: { kind: string; schem
       doc.dedupeKey = key;
     }
     const saved = await opts.model.create(doc); // confirm only after persistence
-    let attachments: { filename: string; content: Buffer; contentType: string }[] | undefined;
-    if (typeof data.resumeId === "string") {
-      const rf = (await ResumeFile.findById(data.resumeId).lean()) as { encrypted?: boolean; originalName?: string; mimeType: string; data: { buffer?: Uint8Array } & Uint8Array } | null;
-      if (rf) attachments = [{ filename: rf.originalName || "resume", content: rf.encrypted ? decryptBuffer(Buffer.from((rf.data.buffer ?? rf.data) as Uint8Array)) : Buffer.from((rf.data.buffer ?? rf.data) as Uint8Array), contentType: rf.mimeType }];
+    const emailStatus = await notifyAdmin(opts.subject, { ...data, ...(opts.extra ? opts.extra(data) : {}) }, (opts.to ?? RECIPIENTS.admin)());
+    if (opts.ack) { // confirmation to the sender, from the system mailbox; failure never affects the saved submission
+      const a = opts.ack(data);
+      await sendEmail({ from: "system", to: a.to, subject: a.subject, text: `${a.greeting}\n\n${a.lines.join("\n\n")}\n\nBlack Vector Security Group Inc.`, html: messageHtml(a.greeting, a.lines) });
     }
-    const emailStatus = await notifyAdmin(opts.subject, { ...data, ...(opts.extra ? opts.extra(data) : {}) }, (opts.to ?? RECIPIENTS.admin)(), attachments);
     if ("emailStatus" in (opts.model.schema.paths as object)) await opts.model.updateOne({ _id: saved._id }, { emailStatus });
     return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
