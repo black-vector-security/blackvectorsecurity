@@ -10,6 +10,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Self-hosted package (cPanel/Passenger): BUILD_STANDALONE=1 npm run build
+  ...(process.env.BUILD_STANDALONE ? { output: "standalone" as const } : {}),
   turbopack: {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
