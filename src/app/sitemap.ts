@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { siteBase } from "@/lib/site";
 
-const base = process.env.NEXT_PUBLIC_SITE_URL || "https://www.blackvectorsecurity.com";
+const base = siteBase();
 const paths = ["", "/about", "/services", "/industries", "/security-consulting", "/technology", "/locations", "/careers", "/contact", "/request-proposal", "/request-consultation"];
 
 export default function sitemap(): MetadataRoute.Sitemap {

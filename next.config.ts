@@ -21,7 +21,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com", pathname: "/**" }],
   },
   async redirects() {
-    return [{ source: "/legal-support", destination: "/security-consulting", permanent: true }];
+    return [
+      { source: "/legal-support", destination: "/security-consulting", permanent: true },
+      // One preferred address: non-www -> www, path and query string preserved
+      { source: "/:path*", has: [{ type: "host", value: "blackvectorsecurity.com" }], destination: "https://www.blackvectorsecurity.com/:path*", permanent: true },
+    ];
   },
   async headers() {
     return [

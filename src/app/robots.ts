@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { siteBase } from "@/lib/site";
 
-const base = process.env.NEXT_PUBLIC_SITE_URL || "https://www.blackvectorsecurity.com";
+const base = siteBase();
 export default function robots(): MetadataRoute.Robots {
   return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/training", "/api"] }], sitemap: `${base}/sitemap.xml` };
 }

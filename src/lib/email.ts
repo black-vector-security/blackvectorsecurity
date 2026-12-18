@@ -1,5 +1,6 @@
 import "server-only";
 import nodemailer from "nodemailer";
+import { siteBase } from "@/lib/site";
 
 /** Sender identities. system = noreply@ (applicants, staff invitations, system messages). client = clientservices@ (anything addressed to a client). */
 export type Mailbox = "system" | "client";
@@ -16,7 +17,7 @@ export const RECIPIENTS = {
   admin: () => process.env.NOTIFY_ADMIN_TO || "admin@blackvectorsecurity.com",
 };
 
-export const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL || "https://www.blackvectorsecurity.com").replace(/\/$/, "");
+export const siteUrl = () => siteBase();
 
 const graphConfigured = () => Boolean(process.env.GRAPH_TENANT_ID && process.env.GRAPH_CLIENT_ID && process.env.GRAPH_CLIENT_SECRET);
 const smtpConfigured = () => Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
