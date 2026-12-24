@@ -60,8 +60,7 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
     setEntering(false); setLeaving(false); setBusy(false);
   }
   return (
-    <div className={`relative grid min-h-dvh place-items-center px-6 transition-opacity ease-in-out ${leaving ? "opacity-0" : "opacity-100"} ${scope === "LEARNER" ? "bg-ink bg-cover bg-center" : "bg-metal"}`} style={scope === "LEARNER" ? { backgroundImage: "url(/images/site/vector-access-map.webp)" } : undefined}>
-      {scope !== "LEARNER" && <div className="bg-grid absolute inset-0" />}
+    <div className={`relative grid min-h-dvh place-items-center px-6 transition-opacity ease-in-out ${leaving ? "opacity-0" : "opacity-100"} bg-ink bg-cover bg-center`} style={{ backgroundImage: "url(/images/site/vector-access-map.webp)" }}>
       <form onSubmit={submit} className={`relative w-full max-w-md border p-8 transition-all duration-700 ${entering ? "pointer-events-none border-transparent bg-transparent backdrop-blur-0" : "border-white/15 bg-obsidian/90 backdrop-blur"}`} aria-label={title} aria-busy={entering}>
         <div className="relative mx-auto h-20 w-20">
           {entering
