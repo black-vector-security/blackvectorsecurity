@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Protected } from "@/components/ui/Protected";
+import { videoEmbed } from "@/lib/video";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, ExternalLink, LogOut, PlayCircle } from "lucide-react";
 
 type Dash = { courses: { id: string; title: string; description?: string; category?: string; percent: number; status: string; completedAt: string | null }[]; announcements: { id: string; title: string; body?: string }[] };
@@ -93,8 +94,19 @@ function Player({ d }: { d: NonNullable<Detail> }) {
             <>
               <h2 className="font-[var(--font-display)] text-2xl font-extrabold">{lesson.title}</h2>
               {lesson.content && <div className="mt-5 whitespace-pre-wrap leading-relaxed text-silver">{lesson.content}</div>}
+              {(() => {
+                const v = videoEmbed(lesson.videoUrl);
+                if (!v) return null;
+                return (
+                  <div className="mt-5 aspect-video w-full overflow-hidden border border-white/10 bg-black">
+                    {v.kind === "frame"
+                      ? <iframe key={lesson.id} src={v.src} title={lesson.title} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" loading="lazy" />
+                      : <video key={lesson.id} src={v.src} controls controlsList="nodownload" preload="metadata" className="h-full w-full" />}
+                  </div>
+                );
+              })()}
               <div className="mt-5 flex flex-wrap gap-3">
-                {safeLink(lesson.videoUrl) && <a href={safeLink(lesson.videoUrl)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !min-h-11"><PlayCircle size={16} />Watch video</a>}
+                {!videoEmbed(lesson.videoUrl) && safeLink(lesson.videoUrl) && <a href={safeLink(lesson.videoUrl)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !min-h-11"><PlayCircle size={16} />Watch video</a>}
                 {safeLink(lesson.resourceUrl) && <a href={safeLink(lesson.resourceUrl)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !min-h-11"><ExternalLink size={16} />Open resource</a>}
               </div>
               <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
