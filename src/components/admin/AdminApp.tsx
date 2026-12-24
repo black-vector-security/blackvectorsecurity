@@ -36,7 +36,7 @@ export function AdminApp({ name, module, role, auditAccess }: { name: string; mo
     </nav>
   );
   return (
-    <Protected idleMinutes={20}><div className="min-h-dvh bg-obsidian lg:grid lg:grid-cols-[260px_1fr]">
+    <Protected idleMinutes={20}><div className="portal-fade min-h-dvh bg-obsidian lg:grid lg:grid-cols-[260px_1fr]">
       <aside className="hidden border-r border-white/10 bg-ink lg:block"><div className="sticky top-0 max-h-dvh overflow-y-auto"><div className="flex items-center gap-3 border-b border-white/10 p-4"><Image src="/brand/black-vector-logo.webp" alt="" width={40} height={40} /><span className="text-sm font-extrabold tracking-widest">BLACK VECTOR</span></div>{nav}</div></aside>
       <div className="min-w-0">
         <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-white/10 bg-ink px-4 sm:px-6">

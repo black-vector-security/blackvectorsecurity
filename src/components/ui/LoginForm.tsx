@@ -39,15 +39,15 @@ export function LoginForm({ scope, title, note }: { scope: "ADMIN" | "LEARNER"; 
   async function submit(e: React.FormEvent) {
     e.preventDefault(); if (busy) return;
     setBusy(true); setError("");
-    // Vector Access: the medallion starts turning the moment Sign in is pressed and keeps turning for the real loading time.
-    const animate = scope === "LEARNER" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Vector Access (learner and admin): the medallion starts turning the moment Sign in is pressed and keeps turning for the real loading time.
+    const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (animate) setEntering(true);
     try {
       const r = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password, scope }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok) {
         if (animate) {
-          await Promise.race([fetch("/training", { cache: "no-store" }).catch(() => null), sleep(15000)]); // the portal is loaded while the logo turns
+          await Promise.race([fetch(scope === "LEARNER" ? "/training" : "/admin", { cache: "no-store" }).catch(() => null), sleep(15000)]); // the portal is loaded while the logo turns
           await settleFacingForward(); await sleep(HOLD_MS);
           setLeaving(true);
           router.refresh(); // the dashboard fades in as soon as it is ready
